@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 2 · Values & types (string, number, boolean)</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/diagrams.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <a class="home-link" href="../index.html">🏠 Home</a>
+    <a class="home-link" href="0001-variables-const-let.html" style="background:none">← Lesson 1</a>
+  </div>
+
+  <p class="kicker">Playwright + JavaScript · Lesson 2 · JavaScript Basics</p>
+  <h1>Values &amp; types: <span class="type-tag string">string</span>
+    <span class="type-tag number">number</span>
+    <span class="type-tag boolean">boolean</span></h1>
+  <p class="subtitle">Box-la (variable-la) podura value-ku oru <em>vagai</em> — oru
+    <strong>type</strong> — irukku. Moonu basic type-a paapom.</p>
+
+  <!-- ============================ HOOK ============================ -->
+  <p><a href="0001-variables-const-let.html">Lesson 1</a>-la <em>box</em> (variable) pathi
+    paathom. Ippo andha box-la <strong>enna maadhiri value</strong> podalaam-nu paapom.
+    Neenga tester-a already indha maadhiri data-va paathiruppeenga:</p>
+
+  <ul>
+    <li>Oru URL illa page title → <strong>text</strong> (string)</li>
+    <li>Oru count illa timeout (3000 ms) → <strong>eNN</strong> (number)</li>
+    <li>Element visible-a illaya → <strong>true / false</strong> (boolean)</li>
+  </ul>
+
+  <!-- ============================ STRING ============================ -->
+  <h2><span class="type-tag string">string</span> &nbsp;— text</h2>
+  <p>String-na <strong>text</strong>. Single quotes <code>'...'</code> illa double quotes
+    <code>"..."</code>-kkulla irukkanum. <strong>Quotes romba mukkiyam</strong> — quotes
+    illaati, JavaScript-ku adhu text-nu theriyaadhu.</p>
+
+  <div style="text-align:center">
+    <div class="var-box is-const">
+      <span class="var-name">expectedTitle</span>
+      <span class="var-chip">'Playwright'</span>
+    </div>
+  </div>
+
+  <pre><code><span class="kw">const</span> title    = <span class="str">'Playwright'</span>;      <span class="c">// single quotes — ok</span>
+<span class="kw">const</span> heading  = <span class="str">"Get started"</span>;     <span class="c">// double quotes — idhuvum ok</span>
+<span class="kw">const</span> email    = <span class="str">'user@example.com'</span>;   <span class="c">// text ellaam string</span></code></pre>
+
+  <!-- ============================ NUMBER ============================ -->
+  <h2><span class="type-tag number">number</span> &nbsp;— eNN</h2>
+  <p>Number-na <strong>eNN (digits)</strong>. <strong>Quotes illa.</strong> Whole
+    number-um decimal-um number dhaan.</p>
+
+  <pre><code><span class="kw">const</span> timeout  = <span class="str">3000</span>;   <span class="c">// milliseconds</span>
+<span class="kw">const</span> retries  = <span class="str">2</span>;
+<span class="kw">const</span> price    = <span class="str">19.99</span>;  <span class="c">// decimal-um number dhaan</span></code></pre>
+
+  <div class="callout">
+    <span class="label">Mukkiyamaana difference</span>
+    <code class="mono">'5'</code> (quotes-la) = <span class="type-tag string">string</span> (text).
+    &nbsp; <code class="mono">5</code> (quotes illama) = <span class="type-tag number">number</span> (eNN).
+    <br>Quotes dhaan difference! <code>'5'</code> text madhiri behave pannum,
+    <code>5</code> maths madhiri behave pannum.
+  </div>
+
+  <!-- ============================ BOOLEAN ============================ -->
+  <h2><span class="type-tag boolean">boolean</span> &nbsp;— true / false</h2>
+  <p>Boolean-la <strong>rendu value mattum</strong>: <code>true</code> illa
+    <code>false</code>. Idhu programming-oda "aamaa / illa". Playwright assertions-la idhu
+    romba varum — "element visible-a?" → <code>true</code> illa <code>false</code>.</p>
+
+  <pre><code><span class="kw">const</span> isLoggedIn = <span class="str">true</span>;
+<span class="kw">const</span> isVisible  = <span class="str">false</span>;   <span class="c">// no quotes — true/false-um number madhiri, quotes illa</span></code></pre>
+
+  <div class="callout tip">
+    <span class="label">Nyabagam vachiko</span>
+    <code>true</code> and <code>false</code> — quotes <strong>illa</strong>.
+    <code>'true'</code> (quotes-la) aana adhu string aayidum, boolean illa!
+  </div>
+
+  <!-- ============================ TYPEOF (signature interactive) ============================ -->
+  <h2>Type-a check pannradhu — <code>typeof</code></h2>
+  <p>Oru value enna type-nu JavaScript-a kekkurathukku <code>typeof</code> use pannurom.
+    Keezha ovvoru card-layum <strong>"typeof?"</strong> button-a press panni, JavaScript
+    enna type-nu paakuthu-nu paarunga:</p>
+
+  <div class="typeof-bench">
+    <div class="typeof-card is-string">
+      <code class="tval">'Playwright'</code>
+      <button class="typeof-btn">typeof?</button>
+      <span class="typeof-result">"string"</span>
+    </div>
+    <div class="typeof-card is-number">
+      <code class="tval">3000</code>
+      <button class="typeof-btn">typeof?</button>
+      <span class="typeof-result">"number"</span>
+    </div>
+    <div class="typeof-card is-boolean">
+      <code class="tval">true</code>
+      <button class="typeof-btn">typeof?</button>
+      <span class="typeof-result">"boolean"</span>
+    </div>
+  </div>
+
+  <p style="text-align:center; color:var(--ink-soft); font-size:0.92rem; font-style:italic">
+    <code>typeof 'Playwright'</code> → <code>'string'</code> &nbsp;·&nbsp;
+    <code>typeof 3000</code> → <code>'number'</code> &nbsp;·&nbsp;
+    <code>typeof true</code> → <code>'boolean'</code></p>
+
+  <!-- ============================ QUIZ ============================ -->
+  <h2>Ungala neengale check pannunga</h2>
+  <p>Nyabagathula irundhu answer pannunga — click panna choice lock aagidum.</p>
+
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">1. Oru text value-a store panna edhu correct?</p>
+    <div class="quiz-options">
+      <button class="quiz-option"><code>const title = Playwright;</code></button>
+      <button class="quiz-option"><code>const title = 'Playwright';</code></button>
+      <button class="quiz-option"><code>const title = (Playwright);</code></button>
+    </div>
+    <p class="quiz-feedback"
+       data-ok="Sari — text ellaam quotes-kkulla irukkanum. Adhu dhaan string."
+       data-no="Text-a store panna quotes venum: 'Playwright'. Quotes illaati JS error kudukkum."></p>
+  </div>
+
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">2. <code>typeof 3000</code> enna result kudukkum?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">'string', enna-na ellaam text dhaan</button>
+      <button class="quiz-option">'number', enna-na quotes edhuvum illa</button>
+      <button class="quiz-option">'boolean', enna-na value fix aachu</button>
+    </div>
+    <p class="quiz-feedback"
+       data-ok="Aamaa — quotes illa, so 3000 oru number. typeof → 'number'."
+       data-no="3000-ku quotes illa, so adhu number. typeof 3000 → 'number'."></p>
+  </div>
+
+  <div class="quiz" data-answer="0">
+    <p class="quiz-q">3. Boolean type-la total ethana value irukku?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">Rendu mattum: true illa false</button>
+      <button class="quiz-option">Moonu: true, false, and maybe</button>
+      <button class="quiz-option">Ethana venaalum, free-a irukku</button>
+    </div>
+    <p class="quiz-feedback"
+       data-ok="Correct — boolean-la true and false, andha rendu mattum dhaan."
+       data-no="Boolean-la rendu value mattum: true illa false. Vera edhuvum illa."></p>
+  </div>
+
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">4. <code>'5'</code> and <code>5</code> — difference enna?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">'5' oru number, 5 oru string type</button>
+      <button class="quiz-option">'5' oru string, 5 oru number type</button>
+      <button class="quiz-option">Rendume same, difference edhuvum illa</button>
+    </div>
+    <p class="quiz-feedback"
+       data-ok="Sari — quotes-la irundha string, quotes illaati number. Quotes dhaan difference."
+       data-no="Quotes mukkiyam: '5' string (text), 5 number (eNN). Rendum different type."></p>
+  </div>
+
+  <!-- ============================ SOURCE ============================ -->
+  <h2>Adutha idha padinga (primary source)</h2>
+  <p>▸ <a href="https://javascript.info/types" target="_blank" rel="noopener">
+    <strong>javascript.info — "Data types"</strong></a>. String, number, boolean sections
+    mattum ippo padinga. (Matha types — null, undefined, object — namma later paapom.)</p>
+
+  <!-- ============================ FOOTER ============================ -->
+  <div class="lesson-footer">
+    <div class="ask">
+      <strong>Naan unga teacher — enna venumnaalum kelunga.</strong> Oru line code, oru
+      vaarthai, illa oru quiz answer puriyala-na, chat-la kelunga. 🙂
+    </div>
+
+    <p style="margin-top:1.4rem"><strong>Indha lesson-oda win:</strong> ippo neenga moonu
+      basic type-a — <span class="type-tag string">string</span>,
+      <span class="type-tag number">number</span>,
+      <span class="type-tag boolean">boolean</span> — recognize panna, and
+      <code>typeof</code> vachi type check panna mudiyum. Adutha atom: <em>operators &amp;
+      comparisons</em> — indha values-a compare panradhu (<code>===</code>, <code>&gt;</code>…).</p>
+
+    <div class="lesson-nav">
+      <a href="0001-variables-const-let.html">← Lesson 1 · const &amp; let</a>
+      <a href="../reference/js-syntax.html">📄 JS quick-reference sheet</a>
+      <a class="locked" href="#" onclick="return false" title="Lesson 3 innum ready aagala — Lesson 2 quiz pass aana piragu naan build panren!">🔒 Lesson 3 · Operators (seekiram)</a>
+    </div>
+  </div>
+
+  <script src="../assets/quiz.js"></script>
+  <script src="../assets/typeof-demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Quick-Reference · Playwright course</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/diagrams.css">
+  <style>
+    /* reference sheets are denser than lessons */
+    body { font-size: 1.05rem; }
+    .ref-card { border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; background: #fff; }
+    .ref-card h3 { margin-top: 0; }
+    .from { font-size: 0.8rem; color: var(--ink-soft); font-family: -apple-system, sans-serif; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar"><a class="home-link" href="../index.html">🏠 Home</a></div>
+
+  <p class="kicker">Playwright + JavaScript · Reference</p>
+  <h1>JavaScript quick-reference</h1>
+  <p class="subtitle">The compressed essence of each lesson, in one place. Print it,
+    pin it, glance at it. This grows as we go.</p>
+
+  <!-- ==================== VARIABLES ==================== -->
+  <div class="ref-card" id="variables">
+    <h3>Variables — <code>const</code> &amp; <code>let</code></h3>
+    <p class="from">From Lesson 1</p>
+
+    <p><strong>Shape:</strong> <code>keyword name = value;</code></p>
+<pre><code><span class="kw">const</span> baseURL = <span class="str">'https://playwright.dev/'</span>;
+<span class="kw">let</span>   attempts = 0;</code></pre>
+
+    <div class="def">
+      <dt>const</dt><dd>Reassign panna maatra box. <strong>Default — mudhalla idhaye use pannu.</strong></dd>
+      <dt>let</dt><dd>Value later change aagum box. Reassign panna thevai-na mattum use pannu.</dd>
+    </div>
+
+    <p><strong><code>const</code> reassign panna</strong> → <code>TypeError: Assignment to
+      constant variable</code>. Andha error oru safety net, bug illa.</p>
+
+    <p><strong>Nyabagam:</strong> ellaa idathulayum <code>const</code>;
+      value change panna thevai-na andha moment-la mattum <code>let</code>-ku maaru.</p>
+
+    <div class="flow" style="margin-bottom:0">
+      <svg viewBox="0 0 460 230" role="img"
+           aria-label="If the value will change later use let, otherwise use const">
+        <path class="fline" d="M230,60 L120,110" style="animation:none;stroke-dashoffset:0"/>
+        <path class="fline" d="M230,60 L340,110" style="animation:none;stroke-dashoffset:0"/>
+        <rect class="fnode-q" x="115" y="14" width="230" height="46" rx="10" stroke-width="2"/>
+        <text class="ftitle q" x="230" y="42" text-anchor="middle">Value later change aaguma?</text>
+        <text class="flabel" x="150" y="96" text-anchor="middle">Illa →</text>
+        <text class="flabel" x="312" y="96" text-anchor="middle">← Aamaa</text>
+        <rect class="fnode-c" x="30" y="110" width="170" height="86" rx="12" stroke-width="2"/>
+        <text class="fcode c" x="115" y="142" text-anchor="middle">const</text>
+        <text class="flabel"  x="115" y="168" text-anchor="middle">maaraadhu 🔒</text>
+        <rect class="fnode-l" x="260" y="110" width="170" height="86" rx="12" stroke-width="2"/>
+        <text class="fcode l" x="345" y="142" text-anchor="middle">let</text>
+        <text class="flabel"  x="345" y="168" text-anchor="middle">reassign aagum ↻</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ==================== VALUE TYPES ==================== -->
+  <div class="ref-card" id="types">
+    <h3>Value types — <span class="type-tag string">string</span>
+      <span class="type-tag number">number</span>
+      <span class="type-tag boolean">boolean</span></h3>
+    <p class="from">From Lesson 2</p>
+
+<pre><code><span class="kw">const</span> title   = <span class="str">'Playwright'</span>;  <span class="c">// string — text, quotes venum</span>
+<span class="kw">const</span> timeout = <span class="str">3000</span>;         <span class="c">// number — eNN, quotes illa</span>
+<span class="kw">const</span> isOpen  = <span class="str">true</span>;         <span class="c">// boolean — true / false mattum</span></code></pre>
+
+    <div class="def">
+      <dt>string</dt><dd>Text. Quotes-kkulla: <code>'...'</code> illa <code>"..."</code>.</dd>
+      <dt>number</dt><dd>eNN (digits). Quotes illa. <code>3000</code>, <code>19.99</code>.</dd>
+      <dt>boolean</dt><dd>Rendu value mattum: <code>true</code> illa <code>false</code> (quotes illa).</dd>
+    </div>
+
+    <p><strong>Type check:</strong> <code>typeof value</code> →
+      <code>typeof 3000</code> = <code>'number'</code>.</p>
+    <p style="margin-bottom:0"><strong>Gotcha:</strong> <code>'5'</code> = string (text),
+      <code>5</code> = number. Quotes dhaan difference.</p>
+  </div>
+
+  <!-- Future lessons append their cards below this line. -->
+
+  <div class="lesson-footer">
+    <div class="lesson-nav">
+      <a href="../lessons/0001-variables-const-let.html">← Lesson 1 · const &amp; let</a>
+    </div>
+  </div>
+
+</body>
+</html>

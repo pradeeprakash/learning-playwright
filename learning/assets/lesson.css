@@ -1,0 +1,244 @@
+/* ==========================================================================
+   lesson.css — shared stylesheet for every lesson & reference sheet.
+   Tufte-inspired: readable serif body, generous margins, quiet colour.
+   Linked by all lessons so the course looks like one consistent whole.
+   ========================================================================== */
+
+:root {
+  --ink:        #1a1a1a;   /* body text            */
+  --ink-soft:   #555;      /* secondary text       */
+  --paper:      #fdfcf9;   /* warm off-white page  */
+  --rule:       #e6e2d8;   /* hairline dividers    */
+  --accent:     #6b3fa0;   /* Playwright-ish purple */
+  --accent-dim: #f0eaf7;   /* accent wash          */
+  --code-bg:    #f4f2ec;   /* inline/ block code   */
+  --green:      #2e7d32;
+  --green-bg:   #e8f5e9;
+  --red:        #c62828;
+  --red-bg:     #fdecea;
+  --maxw:       46rem;     /* comfortable reading measure */
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0 auto;
+  padding: 4rem 1.5rem 6rem;
+  max-width: var(--maxw);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: 1.125rem;
+  line-height: 1.62;
+}
+
+/* --- Course kicker & headings ------------------------------------------- */
+.kicker {
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+}
+
+h1 {
+  font-size: 2.15rem;
+  line-height: 1.15;
+  margin: 0 0 0.3rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin: 2.6rem 0 0.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+  font-weight: 700;
+}
+
+h3 { font-size: 1.12rem; margin: 1.8rem 0 0.4rem; }
+
+.subtitle {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 1.15rem;
+  margin: 0 0 1.4rem;
+}
+
+p { margin: 0.9rem 0; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration: none; }
+
+strong { font-weight: 700; }
+
+/* --- Code --------------------------------------------------------------- */
+code, pre, .mono {
+  font-family: "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+}
+
+code {
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.86em;
+}
+
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+pre code { background: none; padding: 0; font-size: 0.95rem; }
+
+/* comments & purple keywords inside code samples */
+.c   { color: #8a8676; font-style: italic; }   /* comment */
+.kw  { color: var(--accent); font-weight: 600;}/* keyword */
+.str { color: #b5651d; }                        /* string  */
+
+/* --- Callouts ----------------------------------------------------------- */
+.callout {
+  border-radius: 6px;
+  padding: 0.85rem 1.1rem;
+  margin: 1.4rem 0;
+  font-size: 1rem;
+  border: 1px solid var(--rule);
+  background: var(--accent-dim);
+}
+.callout .label {
+  font-family: -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.callout.tip   { background: var(--green-bg); border-color: #cfe8d1; }
+.callout.tip   .label { color: var(--green); }
+
+/* --- Definition rows (const vs let) ------------------------------------- */
+.def {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.4rem 1rem;
+  margin: 1rem 0;
+  align-items: baseline;
+}
+.def dt {
+  font-family: "SF Mono", Menlo, monospace;
+  color: var(--accent);
+  font-weight: 700;
+}
+.def dd { margin: 0; }
+
+/* --- Quiz --------------------------------------------------------------- */
+.quiz {
+  margin: 1.2rem 0 1.6rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: #fff;
+}
+.quiz-q { font-weight: 700; margin: 0 0 0.8rem; }
+.quiz-options { display: flex; flex-direction: column; gap: 0.55rem; }
+.quiz-option {
+  font-family: -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.98rem;
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.quiz-option:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-dim); }
+.quiz-option:disabled { cursor: default; opacity: 0.9; }
+.quiz-option.correct   { background: var(--green-bg); border-color: var(--green); color: var(--green); font-weight: 600; }
+.quiz-option.incorrect { background: var(--red-bg);   border-color: var(--red);   color: var(--red); }
+.quiz-feedback {
+  margin-top: 0.8rem;
+  font-size: 0.95rem;
+  font-family: -apple-system, "Segoe UI", sans-serif;
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.ok  { color: var(--green); }
+.quiz-feedback.no  { color: var(--red); }
+
+/* --- Footer / nav ------------------------------------------------------- */
+.lesson-footer {
+  margin-top: 3.5rem;
+  padding-top: 1.4rem;
+  border-top: 2px solid var(--rule);
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+}
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+.lesson-nav a {
+  font-family: -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  text-decoration: none;
+}
+.lesson-nav a:hover { border-color: var(--accent); background: var(--accent-dim); }
+
+/* a lesson that isn't built yet — clearly "coming soon", not a broken button */
+.lesson-nav a.locked {
+  color: var(--ink-soft);
+  border-style: dashed;
+  cursor: default;
+  opacity: 0.75;
+}
+.lesson-nav a.locked:hover { border-color: var(--rule); background: none; }
+
+.ask {
+  font-family: -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+  background: var(--accent-dim);
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  margin-top: 1.6rem;
+}
+
+/* --- Top bar / Home link (on every page, so you can always get back) ----- */
+.topbar {
+  display: flex; align-items: center; gap: 0.6rem;
+  margin-bottom: 1.8rem;
+}
+.home-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.85rem; font-weight: 600;
+  color: var(--accent); text-decoration: none;
+  border: 1px solid var(--rule); border-radius: 20px;
+  padding: 0.35rem 0.9rem; background: var(--accent-dim);
+  transition: background 0.12s, border-color 0.12s;
+}
+.home-link:hover { background: #fff; border-color: var(--accent); text-decoration: none; }
+
+/* --- Print -------------------------------------------------------------- */
+@media print {
+  body { background: #fff; font-size: 11pt; padding: 0; max-width: 100%; }
+  .quiz-option { break-inside: avoid; }
+  pre { break-inside: avoid; }
+  a { color: var(--ink); text-decoration: none; }
+}

@@ -1,0 +1,247 @@
+/* ==========================================================================
+   diagrams.css — reusable visual + animation layer for lessons.
+   Depends on the design tokens in lesson.css (load lesson.css first).
+
+   Meaning is encoded in colour and used consistently across the course:
+     • green  = a value that will NOT change   (const)
+     • amber  = a value that WILL change        (let)
+
+   Components here (reused by future lessons):
+     .var-box / .var-chip / .var-lock   – the "labelled box holds a value" metaphor
+     .sandbox                           – side-by-side interactive demo bench
+     .flow / .flow-node                 – decision diagrams / mind maps
+     keyframes: settle, shake, swap-out, swap-in, lock-snap, draw
+   ========================================================================== */
+
+:root {
+  --const:     #2e7d32;   /* green — won't change */
+  --const-bg:  #e8f5e9;
+  --let:       #b26a00;   /* amber — will change  */
+  --let-bg:    #fef3e0;
+  --box-line:  #cbb8e6;   /* soft purple box edge */
+}
+
+/* ---- The variable box: a labelled container that holds a value chip ----- */
+.var-box {
+  position: relative;
+  display: inline-block;
+  min-width: 12rem;
+  padding: 2.1rem 1.1rem 1.1rem;
+  margin: 1.4rem 0 0.4rem;
+  border: 2px solid var(--box-line);
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 10px, rgba(107,63,160,0.03) 10px 11px),
+    #fff;
+  text-align: center;
+}
+/* the name tab sitting on the box's top edge */
+.var-box .var-name {
+  position: absolute;
+  top: -0.85rem;
+  left: 0.9rem;
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #4a2c73;
+  background: var(--paper);
+  border: 1px solid var(--box-line);
+  border-radius: 5px;
+  padding: 0.12rem 0.5rem;
+}
+
+/* the value living inside the box */
+.var-chip {
+  display: inline-block;
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: 7px;
+  background: var(--accent-dim);
+  color: #3a2258;
+  animation: settle 0.5s cubic-bezier(.2,.8,.25,1) both;
+}
+
+/* a small lock, shown on const boxes */
+.var-lock {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1;
+  opacity: 0.75;
+}
+
+/* colour variants encode the meaning */
+.var-box.is-const { border-color: #a5d6a7; }
+.var-box.is-const .var-name { border-color: #a5d6a7; color: var(--const); }
+.var-box.is-const .var-chip { background: var(--const-bg); color: var(--const); }
+
+.var-box.is-let { border-color: #f0c78a; }
+.var-box.is-let .var-name { border-color: #f0c78a; color: var(--let); }
+.var-box.is-let .var-chip { background: var(--let-bg); color: var(--let); }
+
+/* ---- Interactive sandbox bench ----------------------------------------- */
+.sandbox {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 1.6rem 0;
+}
+@media (max-width: 34rem) { .sandbox { grid-template-columns: 1fr; } }
+
+.sandbox-cell {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 1rem 1rem 1.2rem;
+  background: var(--paper);
+  text-align: center;
+}
+.sandbox-cell h4 {
+  margin: 0 0 0.2rem;
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 1rem;
+}
+.sandbox-cell.for-const h4 { color: var(--const); }
+.sandbox-cell.for-let   h4 { color: var(--let); }
+.sandbox-cell .hint {
+  font-family: -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin: 0.1rem 0 0.4rem;
+}
+
+.try-btn {
+  font-family: -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--box-line);
+  border-radius: 7px;
+  padding: 0.5rem 0.9rem;
+  margin-top: 0.4rem;
+  background: #fff;
+  transition: background 0.12s, border-color 0.12s;
+}
+.try-btn:hover { border-color: var(--accent); background: var(--accent-dim); }
+
+/* the red error ribbon that flies out of a const box on illegal reassignment */
+.err-ribbon {
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 0.78rem;
+  color: var(--red);
+  background: var(--red-bg);
+  border: 1px solid #f3b6ae;
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  margin-top: 0.7rem;
+  max-width: 100%;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.err-ribbon.show { opacity: 1; transform: translateY(0); }
+
+/* animation trigger classes (added by var-demo.js) */
+.shake    { animation: shake 0.4s ease both; }
+.swapping { animation: swap-out 0.18s ease both; }
+
+/* ---- Decision flow / mind map ------------------------------------------ */
+.flow { margin: 1.6rem auto; max-width: 30rem; }
+.flow svg { width: 100%; height: auto; display: block; }
+.flow .fnode-q  { fill: var(--accent-dim); stroke: var(--accent); }
+.flow .fnode-c  { fill: var(--const-bg);   stroke: #a5d6a7; }
+.flow .fnode-l  { fill: var(--let-bg);     stroke: #f0c78a; }
+.flow .fline    { stroke: var(--box-line); stroke-width: 2; fill: none;
+                  stroke-dasharray: 200; stroke-dashoffset: 200;
+                  animation: draw 0.9s ease forwards; }
+.flow .flabel   { font-family: -apple-system,"Segoe UI",sans-serif; font-size: 12px; fill: var(--ink-soft); }
+.flow .ftitle   { font-family: -apple-system,"Segoe UI",sans-serif; font-size: 14px; font-weight: 700; }
+.flow .ftitle.c { fill: var(--const); }
+.flow .ftitle.l { fill: var(--let); }
+.flow .ftitle.q { fill: #4a2c73; }
+.flow .fcode    { font-family: "SF Mono", Menlo, monospace; font-size: 14px; font-weight: 700; }
+.flow .fcode.c  { fill: var(--const); }
+.flow .fcode.l  { fill: var(--let); }
+
+/* ---- Keyframes --------------------------------------------------------- */
+@keyframes settle {
+  0%   { opacity: 0; transform: translateY(-14px) scale(0.9); }
+  70%  { opacity: 1; transform: translateY(2px)   scale(1.02); }
+  100% { opacity: 1; transform: translateY(0)     scale(1); }
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%     { transform: translateX(-7px) rotate(-1deg); }
+  40%     { transform: translateX(7px)  rotate(1deg); }
+  60%     { transform: translateX(-5px); }
+  80%     { transform: translateX(5px); }
+}
+@keyframes swap-out {
+  to { opacity: 0; transform: translateY(8px) scale(0.92); }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ==========================================================================
+   VALUE TYPES (Lesson 2) — colour-encoded so each type is recognisable.
+     string  = blue   ·  number = magenta  ·  boolean = purple
+   ========================================================================== */
+:root {
+  --t-string: #1565c0; --t-string-bg: #e3f2fd;
+  --t-number: #ad1457; --t-number-bg: #fce4ec;
+  --t-bool:   #6a1b9a; --t-bool-bg:   #f3e5f5;
+}
+
+/* small inline tag naming a type, e.g.  string */
+.type-tag {
+  font-family: -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
+  padding: 0.1rem 0.5rem; border-radius: 20px; vertical-align: middle;
+}
+.type-tag.string  { background: var(--t-string-bg); color: var(--t-string); }
+.type-tag.number  { background: var(--t-number-bg); color: var(--t-number); }
+.type-tag.boolean { background: var(--t-bool-bg);   color: var(--t-bool); }
+
+/* interactive typeof detector bench */
+.typeof-bench {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1rem; margin: 1.6rem 0;
+}
+@media (max-width: 36rem) { .typeof-bench { grid-template-columns: 1fr; } }
+
+.typeof-card {
+  border: 1px solid var(--rule); border-radius: 10px;
+  padding: 1rem 0.9rem 1.1rem; text-align: center; background: #fff;
+}
+.typeof-card .tval {
+  display: block; font-family: "SF Mono", Menlo, monospace;
+  font-size: 1.15rem; font-weight: 700; padding: 0.7rem 0.4rem;
+  border-radius: 8px; margin-bottom: 0.7rem; background: var(--accent-dim);
+}
+.typeof-card.is-string  .tval { background: var(--t-string-bg); color: var(--t-string); }
+.typeof-card.is-number  .tval { background: var(--t-number-bg); color: var(--t-number); }
+.typeof-card.is-boolean .tval { background: var(--t-bool-bg);   color: var(--t-bool); }
+
+.typeof-btn {
+  font-family: "SF Mono", Menlo, monospace; font-size: 0.82rem; cursor: pointer;
+  border: 1px solid var(--box-line); border-radius: 7px; padding: 0.4rem 0.8rem;
+  background: #fff; transition: background 0.12s, border-color 0.12s;
+}
+.typeof-btn:hover { border-color: var(--accent); background: var(--accent-dim); }
+
+.typeof-result {
+  display: none; margin-top: 0.7rem;
+  font-family: "SF Mono", Menlo, monospace; font-size: 0.95rem; font-weight: 700;
+  opacity: 0; transform: translateY(-4px); transition: opacity 0.25s, transform 0.25s;
+}
+.typeof-result.show { display: block; opacity: 1; transform: translateY(0); }
+.typeof-card.is-string  .typeof-result { color: var(--t-string); }
+.typeof-card.is-number  .typeof-result { color: var(--t-number); }
+.typeof-card.is-boolean .typeof-result { color: var(--t-bool); }
+
+/* ---- Respect reduced-motion -------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .var-chip, .shake, .swapping, .flow .fline { animation: none !important; }
+  .err-ribbon, .typeof-result { transition: none; }
+}

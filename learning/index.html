@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>theneshaa's Learning Home · Playwright + JavaScript</title>
+  <link rel="stylesheet" href="assets/lesson.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <style>
+    body { max-width: 54rem; }
+
+    /* ---- Hero ---- */
+    .hero {
+      display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center;
+      background: linear-gradient(135deg, #f0eaf7 0%, #fdfcf9 60%);
+      border: 1px solid var(--rule); border-radius: 16px;
+      padding: 1.6rem 1.8rem; margin-bottom: 1.6rem;
+    }
+    .hero h1 { margin: 0 0 0.3rem; font-size: 2rem; }
+    .hero .wave { font-style: normal; }
+    .motiv {
+      font-family: -apple-system, "Segoe UI", sans-serif; font-size: 1.02rem;
+      color: #4a2c73; margin: 0.4rem 0 0; min-height: 1.4em;
+    }
+    @media (max-width: 40rem) { .hero { grid-template-columns: 1fr; } }
+
+    /* ---- Progress ring ---- */
+    .ring-wrap { text-align: center; }
+    .ring { transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: var(--rule); stroke-width: 12; }
+    .ring-fg { fill: none; stroke: var(--accent); stroke-width: 12; stroke-linecap: round;
+               transition: stroke-dashoffset 1s cubic-bezier(.2,.8,.25,1); }
+    .ring-pct { font-family: -apple-system, sans-serif; font-weight: 800; font-size: 1.5rem; fill: var(--accent); }
+    .ring-sub { font-family: -apple-system, sans-serif; font-size: 0.72rem; fill: var(--ink-soft); }
+
+    /* ---- Stat chips ---- */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin-bottom: 1.8rem; }
+    @media (max-width: 40rem) { .stats { grid-template-columns: 1fr; } }
+    .stat {
+      border: 1px solid var(--rule); border-radius: 12px; padding: 0.9rem 1rem; background: #fff;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .stat .ico { font-size: 1.5rem; line-height: 1; }
+    .stat .big { font-family: -apple-system, sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--ink); }
+    .stat .lbl { font-family: -apple-system, sans-serif; font-size: 0.78rem; color: var(--ink-soft); }
+
+    /* ---- Continue card ---- */
+    .continue {
+      display: block; text-decoration: none; color: inherit;
+      border: 2px solid var(--accent); border-radius: 14px;
+      padding: 1.1rem 1.3rem; margin-bottom: 2rem; background: var(--accent-dim);
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .continue:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(107,63,160,0.15); text-decoration: none; }
+    .continue .eyebrow { font-family: -apple-system, sans-serif; font-size: 0.72rem; font-weight: 700;
+                         letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+    .continue .lname { font-size: 1.35rem; font-weight: 700; margin: 0.2rem 0; }
+    .continue .go { font-family: -apple-system, sans-serif; font-weight: 600; color: var(--accent); font-size: 0.95rem; }
+
+    /* ---- Section headings ---- */
+    h2.sec { border-top: none; padding-top: 0; margin: 2rem 0 0.8rem; font-size: 1.25rem; }
+
+    /* ---- Phase + lesson grid ---- */
+    .phase-block { margin-bottom: 1.3rem; }
+    .phase-title { font-family: -apple-system, sans-serif; font-size: 0.82rem; font-weight: 700;
+                   letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 0.5rem; }
+    .lesson-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+    @media (max-width: 40rem) { .lesson-grid { grid-template-columns: 1fr; } }
+    .lcard {
+      display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit;
+      border: 1px solid var(--rule); border-radius: 10px; padding: 0.6rem 0.8rem; background: #fff;
+      font-family: -apple-system, sans-serif; font-size: 0.95rem;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .lcard .num { font-family: "SF Mono", Menlo, monospace; font-size: 0.75rem; color: var(--ink-soft); min-width: 2rem; }
+    .lcard .ttl { flex: 1; }
+    .lcard .dot { font-size: 0.95rem; }
+    .lcard.s-done  { }
+    .lcard.s-done .ttl { color: var(--ink-soft); }
+    .lcard.s-next  { border-color: var(--accent); background: var(--accent-dim); font-weight: 600; }
+    .lcard.s-locked { opacity: 0.6; }
+    .lcard.clickable { cursor: pointer; }
+    .lcard.clickable:hover { border-color: var(--accent); background: var(--accent-dim); }
+    .lcard.s-locked { cursor: default; }
+
+    /* ---- Notes ---- */
+    .notes-area { position: relative; }
+    #notes {
+      width: 100%; min-height: 9rem; resize: vertical;
+      font-family: Georgia, serif; font-size: 1rem; line-height: 1.55; color: var(--ink);
+      border: 1px solid var(--rule); border-radius: 10px; padding: 0.9rem 1rem; background: #fffdf8;
+    }
+    #notes:focus { outline: none; border-color: var(--accent); }
+    .notes-saved { font-family: -apple-system, sans-serif; font-size: 0.78rem; color: var(--green);
+                   margin-top: 0.35rem; height: 1em; opacity: 0; transition: opacity 0.2s; }
+    .notes-saved.show { opacity: 1; }
+
+    /* ---- Quick links ---- */
+    .qlinks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin: 0.6rem 0 2rem; }
+    @media (max-width: 40rem) { .qlinks { grid-template-columns: 1fr; } }
+    .qlink { text-decoration: none; color: inherit; border: 1px solid var(--rule); border-radius: 12px;
+             padding: 1rem; background: #fff; text-align: center; transition: border-color 0.12s, background 0.12s; }
+    .qlink:hover { border-color: var(--accent); background: var(--accent-dim); text-decoration: none; }
+    .qlink .qi { font-size: 1.6rem; display: block; margin-bottom: 0.3rem; }
+    .qlink .qt { font-family: -apple-system, sans-serif; font-weight: 700; font-size: 0.95rem; }
+    .qlink .qd { font-family: -apple-system, sans-serif; font-size: 0.78rem; color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+
+  <p class="kicker">Playwright + JavaScript · Learning Home</p>
+
+  <!-- ============================ HERO ============================ -->
+  <div class="hero">
+    <div>
+      <h1>Vaanga, theneshaa! <span class="wave">👋</span></h1>
+      <p class="motiv" id="motiv">…</p>
+    </div>
+    <div class="ring-wrap">
+      <svg width="120" height="120" viewBox="0 0 120 120">
+        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+        <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"
+                transform="rotate(-90 60 60)"></circle>
+        <text id="ringPct" class="ring-pct" x="60" y="58" text-anchor="middle">0%</text>
+        <text class="ring-sub" x="60" y="76" text-anchor="middle">complete</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ============================ STAT CHIPS ============================ -->
+  <div class="stats">
+    <div class="stat">
+      <span class="ico">📚</span>
+      <div><div class="big" id="statDone">0 / 27</div><div class="lbl">lessons mudinjaachu</div></div>
+    </div>
+    <div class="stat">
+      <span class="ico">🔥</span>
+      <div><div class="big" id="statStreak">0</div><div class="lbl">naal study streak</div></div>
+    </div>
+    <div class="stat">
+      <span class="ico">🎯</span>
+      <div><div class="big" id="statCountdown">—</div><div class="lbl">job-ready varaikkum</div></div>
+    </div>
+  </div>
+
+  <!-- ============================ CONTINUE ============================ -->
+  <a class="continue" id="continueCard" href="#">
+    <div class="eyebrow">▶ Continue — inga irundhu thodarunga</div>
+    <div class="lname" id="continueName">Lesson —</div>
+    <div class="go" id="continueGo">Start pannunga →</div>
+  </a>
+
+  <!-- ============================ LESSONS ============================ -->
+  <h2 class="sec">Ellaa lessons — 4 phases 🗺️</h2>
+  <div id="lessonHost"></div>
+
+  <!-- ============================ QUICK LINKS ============================ -->
+  <h2 class="sec">Quick links</h2>
+  <div class="qlinks">
+    <a class="qlink" href="ROADMAP.html">
+      <span class="qi">🗓️</span><span class="qt">Roadmap</span>
+      <div class="qd">Full day-wise plan</div>
+    </a>
+    <a class="qlink" href="reference/js-syntax.html">
+      <span class="qi">📄</span><span class="qt">Cheat sheet</span>
+      <div class="qd">JS quick-reference</div>
+    </a>
+    <a class="qlink" href="MISSION.html">
+      <span class="qi">🎯</span><span class="qt">Mission</span>
+      <div class="qd">Yen namma padikkurom</div>
+    </a>
+  </div>
+
+  <!-- ============================ NOTES ============================ -->
+  <h2 class="sec">Unga notes ✍️</h2>
+  <p style="font-size:0.95rem;color:var(--ink-soft);margin-top:0">Unga sondha notes, doubts,
+    illa nyabagam vaikka thevaippadura vishayam inga type pannunga — browser-la auto-save aagum.</p>
+  <div class="notes-area">
+    <textarea id="notes" placeholder="Udhaaranam: const = maara koodaadhu. let = maaralaam.  '5' string, 5 number…"></textarea>
+    <div class="notes-saved" id="notesSaved">✓ Saved</div>
+  </div>
+
+  <!-- ============================ FOOTER ============================ -->
+  <div class="lesson-footer">
+    <div class="ask">
+      <strong>Naan unga teacher — enna venumnaalum chat-la kelunga.</strong> Doubt, feedback,
+      illa "innum konjam explain pannunga" — edhuvum kelunga. 🙂
+    </div>
+  </div>
+
+  <script>
+    // ---------- Lesson data (teacher-updated statuses) ----------
+    // status: 'done' | 'next' | 'locked'   ·  file: null = innum build panala
+    const LESSONS = [
+      // Phase 1 — JavaScript Fundamentals
+      { n:'L1',  t:'Variables — const / let',            file:'lessons/0001-variables-const-let.html', phase:1, status:'done'   },
+      { n:'L2',  t:'Values & types (string/number/bool)',file:'lessons/0002-values-and-types.html',    phase:1, status:'next'   },
+      { n:'L3',  t:'Operators & comparisons',            file:null, phase:1, status:'locked' },
+      { n:'L4',  t:'Functions',                          file:null, phase:1, status:'locked' },
+      { n:'L5',  t:'Arrow functions',                    file:null, phase:1, status:'locked' },
+      { n:'L6',  t:'Arrays',                             file:null, phase:1, status:'locked' },
+      { n:'L7',  t:'Objects',                            file:null, phase:1, status:'locked' },
+      { n:'L8',  t:'Conditionals (if / else)',           file:null, phase:1, status:'locked' },
+      { n:'L9',  t:'Loops (for, for…of)',                file:null, phase:1, status:'locked' },
+      { n:'L10', t:'Promises & async / await',           file:null, phase:1, status:'locked' },
+      // Phase 2 — Playwright Basics
+      { n:'L11', t:'Install & run tests',                file:null, phase:2, status:'locked' },
+      { n:'L12', t:'Test structure (test, expect)',      file:null, phase:2, status:'locked' },
+      { n:'L13', t:'Locators (getByRole/Text/Label)',    file:null, phase:2, status:'locked' },
+      { n:'L14', t:'Actions (click, fill, check)',       file:null, phase:2, status:'locked' },
+      { n:'L15', t:'Assertions',                         file:null, phase:2, status:'locked' },
+      { n:'L16', t:'Auto-waiting',                       file:null, phase:2, status:'locked' },
+      { n:'L17', t:'Debugging (UI mode, trace, codegen)',file:null, phase:2, status:'locked' },
+      // Phase 3 — TypeScript
+      { n:'L18', t:'Basic types',                        file:null, phase:3, status:'locked' },
+      { n:'L19', t:'Typing variables & functions',       file:null, phase:3, status:'locked' },
+      { n:'L20', t:'Interfaces & objects',               file:null, phase:3, status:'locked' },
+      { n:'L21', t:'Convert JS tests → TS',              file:null, phase:3, status:'locked' },
+      { n:'L22', t:'Reading Playwright typed API',       file:null, phase:3, status:'locked' },
+      // Phase 4 — Advanced Playwright
+      { n:'L23', t:'Hooks',                              file:null, phase:4, status:'locked' },
+      { n:'L24', t:'Fixtures',                           file:null, phase:4, status:'locked' },
+      { n:'L25', t:'Page Object Model',                  file:null, phase:4, status:'locked' },
+      { n:'L26', t:'Data-driven tests',                  file:null, phase:4, status:'locked' },
+      { n:'L27', t:'CI + interview prep',                file:null, phase:4, status:'locked' },
+    ];
+
+    const PHASE_NAMES = {
+      1: 'Phase 1 · JavaScript Fundamentals',
+      2: 'Phase 2 · Playwright Basics',
+      3: 'Phase 3 · TypeScript',
+      4: 'Phase 4 · Advanced Playwright',
+    };
+
+    const JOB_READY_TARGET = '2026-07-29'; // ~4 weeks from start (5 days/week pace)
+
+    const MOTIV_LINES = [
+      'Oru naal-ku oru chinna step — adhu dhaan job-a maathum. Naanga ready! 💪',
+      'Neenga manual testing-la strong. Playwright adhukku super-power add pannum. 🚀',
+      'Slow-a ponaalum paravaayilla — thodarndhu pona podhum. Consistency wins. 🔥',
+      'Ovvoru lesson-um oru vitthu (seed). Konja naal-la periya maram aagum. 🌱',
+      'Interview-la neenga confident-a pesanum-na, indha practice dhaan base. 🎯',
+      'Doubt vandha kelunga — kekkuradhu dhaan smart learners panradhu. 🙂',
+      'Innaikku oru lesson pannunga. Future theneshaa ungalukku nandri solluvaaru. ✨',
+    ];
+
+    // ---------- Progress ----------
+    const total = LESSONS.length;
+    const done  = LESSONS.filter(l => l.status === 'done').length;
+    const pct   = Math.round((done / total) * 100);
+
+    // ring
+    (function () {
+      const r = 52, C = 2 * Math.PI * r;
+      const fg = document.getElementById('ringFg');
+      fg.setAttribute('stroke-dasharray', C.toFixed(1));
+      fg.setAttribute('stroke-dashoffset', C.toFixed(1));           // start empty
+      // animate to target after a tick
+      setTimeout(() => { fg.setAttribute('stroke-dashoffset', (C * (1 - pct / 100)).toFixed(1)); }, 100);
+      document.getElementById('ringPct').textContent = pct + '%';
+      document.getElementById('statDone').textContent = done + ' / ' + total;
+    })();
+
+    // ---------- Motivational line ----------
+    document.getElementById('motiv').textContent =
+      MOTIV_LINES[Math.floor(Math.random() * MOTIV_LINES.length)];
+
+    // ---------- Countdown ----------
+    (function () {
+      const today = new Date(); today.setHours(0,0,0,0);
+      const target = new Date(JOB_READY_TARGET + 'T00:00:00');
+      const days = Math.max(0, Math.round((target - today) / 86400000));
+      const el = document.getElementById('statCountdown');
+      if (days === 0) { el.textContent = 'Naala! 🎉'; }
+      else if (days <= 14) { el.textContent = days + ' naal'; }
+      else { el.textContent = Math.ceil(days / 7) + ' vaaram'; }
+    })();
+
+    // ---------- Streak (localStorage) ----------
+    (function () {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      let streak = parseInt(localStorage.getItem('pw_streak') || '0', 10);
+      const last = localStorage.getItem('pw_lastVisit');
+      if (last !== todayStr) {
+        if (last) {
+          const diff = Math.round((new Date(todayStr) - new Date(last)) / 86400000);
+          streak = (diff === 1) ? streak + 1 : 1;
+        } else { streak = 1; }
+        localStorage.setItem('pw_streak', String(streak));
+        localStorage.setItem('pw_lastVisit', todayStr);
+      }
+      document.getElementById('statStreak').textContent = streak;
+    })();
+
+    // ---------- Continue card = the 'next' lesson (or first locked) ----------
+    (function () {
+      const next = LESSONS.find(l => l.status === 'next')
+                || LESSONS.find(l => l.status === 'locked') || LESSONS[0];
+      const card = document.getElementById('continueCard');
+      document.getElementById('continueName').textContent = next.n + ' · ' + next.t;
+      if (next.file) {
+        card.href = next.file;
+        document.getElementById('continueGo').textContent = 'Start pannunga →';
+      } else {
+        card.href = '#'; card.style.cursor = 'default';
+        document.getElementById('continueGo').textContent = 'Innum ready aagala — seekiram varum 🔒';
+        card.addEventListener('click', e => e.preventDefault());
+      }
+    })();
+
+    // ---------- Render lesson grid ----------
+    (function () {
+      const host = document.getElementById('lessonHost');
+      const DOT = { done: '✅', next: '▶️', locked: '🔒' };
+      [1,2,3,4].forEach(ph => {
+        const block = document.createElement('div');
+        block.className = 'phase-block';
+        const h = document.createElement('p');
+        h.className = 'phase-title';
+        h.textContent = PHASE_NAMES[ph];
+        block.appendChild(h);
+        const grid = document.createElement('div');
+        grid.className = 'lesson-grid';
+        LESSONS.filter(l => l.phase === ph).forEach(l => {
+          const clickable = !!l.file;
+          const el = document.createElement(clickable ? 'a' : 'div');
+          el.className = 'lcard s-' + l.status + (clickable ? ' clickable' : '');
+          if (clickable) el.href = l.file;
+          el.innerHTML = '<span class="num">' + l.n + '</span>' +
+                         '<span class="ttl">' + l.t + '</span>' +
+                         '<span class="dot">' + DOT[l.status] + '</span>';
+          grid.appendChild(el);
+        });
+        block.appendChild(grid);
+        host.appendChild(block);
+      });
+    })();
+
+    // ---------- Notes (localStorage autosave) ----------
+    (function () {
+      const ta = document.getElementById('notes');
+      const saved = document.getElementById('notesSaved');
+      ta.value = localStorage.getItem('pw_notes') || '';
+      let t;
+      ta.addEventListener('input', function () {
+        localStorage.setItem('pw_notes', ta.value);
+        saved.classList.add('show');
+        clearTimeout(t);
+        t = setTimeout(() => saved.classList.remove('show'), 1200);
+      });
+    })();
+  </script>
+</body>
+</html>

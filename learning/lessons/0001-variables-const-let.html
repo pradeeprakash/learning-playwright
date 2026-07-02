@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 1 · Storing values with const & let</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/diagrams.css">
+</head>
+<body>
+
+  <div class="topbar"><a class="home-link" href="../index.html">🏠 Home</a></div>
+
+  <p class="kicker">Playwright + JavaScript · Lesson 1 · JavaScript Basics</p>
+  <h1>Value store panradhu: <code>const</code> and <code>let</code></h1>
+  <p class="subtitle">Oru <em>variable</em>-na oru label pota box madhiri — ulla oru value
+    store pannurom. Ellaa test file-um idhula dhaan start aagum.</p>
+
+  <!-- ============================ HERO: the box metaphor ============================ -->
+  <p>Oru variable-a oru <strong>label pota box</strong> madhiri nenaichiko. Neenga box-ku
+    oru per (name) kudukureenga, ulla oru value podureenga. Aprom andha value-va per vachi
+    edhukalaam.</p>
+
+  <div style="text-align:center">
+    <div class="var-box is-const">
+      <span class="var-name">baseURL</span>
+      <span class="var-lock" title="const: value lock aagirukku">🔒</span>
+      <span class="var-chip">'https://playwright.dev/'</span>
+    </div>
+  </div>
+  <p style="text-align:center; color:var(--ink-soft); font-size:0.92rem; font-style:italic; margin-top:0.2rem">
+    box-oda per: <code>baseURL</code> · ulla irukkura value: oru web address</p>
+
+  <!-- ============================ HOOK ============================ -->
+  <h2>Idhu ungalukku yen mukkiyam</h2>
+  <p>Neenga oru tester, so <em>test data</em> concept already ungalukku theriyum — open
+    panna oru URL, oru expected page title, type panna oru username. JavaScript-la indha
+    ovvondrum oru <strong>variable</strong>-la dhaan irukkum — oru per vachi value store
+    panni, andha per vachi thirumba use pannurom.</p>
+
+  <p>Inga ungaloda sondha <code>tests/example.spec.js</code> file-la irundhu oru line,
+    variable use panni maathi ezhudhirukken:</p>
+
+  <pre><code><span class="kw">const</span> baseURL = <span class="str">'https://playwright.dev/'</span>;
+<span class="kw">await</span> page.goto(baseURL);</code></pre>
+
+  <p>Address-a rendu thadava ezhudhaama, oru thadava per kudukurom
+    (<code>baseURL</code>), aprom andha per vachi refer pannurom. Box-a oru thadava
+    maathina, andha box-a use panra ellaa test-um update aagum.</p>
+
+  <!-- ============================ CONST / LET ============================ -->
+  <h2>Neenga use panra rendu vaarthaigal</h2>
+
+  <p>Oru variable create panna — oru keyword, oru name, oru <code>=</code> sign, oru
+    value ezhudhurom:</p>
+
+  <pre><code><span class="kw">const</span> expectedTitle = <span class="str">'Playwright'</span>;
+<span class="c">//  ▲       ▲              ▲</span>
+<span class="c">// keyword  name           value</span></code></pre>
+
+  <p>Rendu keyword iruku. Difference <strong>oru vishayam mattum dhaan</strong>: value-va
+    later change panneengala? Arrow-va follow pannunga:</p>
+
+  <!-- ---- decision diagram / mind map ---- -->
+  <div class="flow">
+    <svg viewBox="0 0 460 250" role="img"
+         aria-label="Value later change aaguma? Aamaa-na let, illa-na const.">
+      <!-- connectors (drawn in) -->
+      <path class="fline" d="M230,66 L120,120" />
+      <path class="fline" d="M230,66 L340,120" style="animation-delay:.15s" />
+
+      <!-- question node -->
+      <rect class="fnode-q" x="115" y="18" width="230" height="48" rx="10" stroke-width="2"/>
+      <text class="ftitle q" x="230" y="40" text-anchor="middle">Value-va later</text>
+      <text class="ftitle q" x="230" y="58" text-anchor="middle">change panneengala?</text>
+
+      <!-- branch labels -->
+      <text class="flabel" x="150" y="104" text-anchor="middle">Illa →</text>
+      <text class="flabel" x="312" y="104" text-anchor="middle">← Aamaa</text>
+
+      <!-- const node -->
+      <rect class="fnode-c" x="30" y="120" width="170" height="96" rx="12" stroke-width="2"/>
+      <text class="fcode c"  x="115" y="152" text-anchor="middle">const</text>
+      <text class="flabel"   x="115" y="176" text-anchor="middle">default —</text>
+      <text class="flabel"   x="115" y="194" text-anchor="middle">value maaraadhu 🔒</text>
+
+      <!-- let node -->
+      <rect class="fnode-l" x="260" y="120" width="170" height="96" rx="12" stroke-width="2"/>
+      <text class="fcode l"  x="345" y="152" text-anchor="middle">let</text>
+      <text class="flabel"   x="345" y="176" text-anchor="middle">value change</text>
+      <text class="flabel"   x="345" y="194" text-anchor="middle">aagum-na ↻</text>
+    </svg>
+  </div>
+
+  <dl class="def">
+    <dt>const</dt>
+    <dd>Reassign panna maatra box. "Constant." Idhu dhaan unga
+        <strong>default</strong> — mudhalla idhaye use pannunga.</dd>
+    <dt>let</dt>
+    <dd>Value later <strong>change aagum</strong>-nu edhirpaakura box. Reassign panna
+        thevai-na mattum use pannunga.</dd>
+  </dl>
+
+  <!-- ============================ INTERACTIVE SANDBOX (signature) ============================ -->
+  <h2>Difference-a paapom — buttons-a press pannunga</h2>
+  <p>Idhu dhaan whole lesson, oru padathula. Ovvoru box-oda value-yum change panna try
+    pannunga, JavaScript enna allow pannudhu-nu paarunga:</p>
+
+  <div class="sandbox">
+    <div class="sandbox-cell for-const">
+      <h4>const baseURL</h4>
+      <p class="hint">maara koodaadha oru URL</p>
+      <div class="var-box is-const" data-demo="const">
+        <span class="var-name">baseURL</span>
+        <span class="var-lock" title="lock">🔒</span>
+        <span class="var-chip">'playwright.dev'</span>
+      </div>
+      <br>
+      <button class="try-btn">Change panna try pannu →</button>
+      <p class="err-ribbon">TypeError: Assignment to constant variable.</p>
+    </div>
+
+    <div class="sandbox-cell for-let">
+      <h4>let attempts</h4>
+      <p class="hint">change aagura oru counter</p>
+      <div class="var-box is-let" data-demo="let" data-values="0,1,2,3">
+        <span class="var-name">attempts</span>
+        <span class="var-chip">0</span>
+      </div>
+      <br>
+      <button class="try-btn">Value-a change pannu (+1) ↻</button>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="label">Neenga paathadhu enna</span>
+    <code>const</code> box change-a <strong>refuse</strong> pannudhu, and
+    <code>TypeError: Assignment to constant variable</code> throw pannudhu — andha error
+    oru safety net, maara koodaadha value-a thappa maathaama thadukkudhu.
+    <code>let</code> box aana ovvoru thadavayum pudhu value-a <strong>accept</strong> pannudhu.
+  </div>
+
+  <div class="callout tip">
+    <span class="label">Nyabagam vachiko</span>
+    Ellaa idathulayum <code>const</code> use pannunga. Value-a reassign panna thevaippadura
+    moment-la mattum <code>let</code>-ku maarunga. Playwright test-la most lines
+    <code>const</code> dhaan.
+  </div>
+
+  <!-- ============================ QUIZ ============================ -->
+  <h2>Ungala neengale check pannunga</h2>
+  <p>Nyabagathula irundhu answer pannunga — click panna choice lock aagidum. Andha effort
+    dhaan idha nyabagathula vaikkum.</p>
+
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">1. Pudhu variable-kku sensible default keyword edhu?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">Mudhalla eppovum let keyword-a use pannanum</button>
+      <button class="quiz-option">Mudhalla eppovum const keyword-a use pannanum</button>
+      <button class="quiz-option">Mudhalla eppovum situation paathu decide pannu</button>
+    </div>
+    <p class="quiz-feedback"
+       data-ok="Sari — const dhaan default; value maaranum-na mattum let use pannu."
+       data-no="Default const. Value later reassign aagum-na mattum let use pannu."></p>
+  </div>
+
+  <div class="quiz" data-answer="2">
+    <p class="quiz-q">2. Oru counter 0-la start aagi test-la increase aagudhu. Edhula declare pannanum?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">const, enna-na counter box romba chinnadhu</button>
+      <button class="quiz-option">const, enna-na const konjam fast-a run aagum</button>
+      <button class="quiz-option">let, enna-na value later change aagidum</button>
+    </div>
+    <p class="quiz-feedback"
+       data-ok="Aamaa — adhu reassign aagudhu, so const illa, let dhaan."
+       data-no="Ovvoru step-layum reassign aagudhu, so const error kudukkum. Maara value-kku let."></p>
+  </div>
+
+  <div class="quiz" data-answer="0">
+    <p class="quiz-q">3. Inga enna nadakkum?  <code>const n = 5; n = 6;</code></p>
+    <div class="quiz-options">
+      <button class="quiz-option">Oru error: const box-a reassign panna mudiyaadhu</button>
+      <button class="quiz-option">Aaru number, box amaidhiyaa update aagidum</button>
+      <button class="quiz-option">Anju number, rendaavadhu line-a skip pannidum</button>
+    </div>
+    <p class="quiz-feedback"
+       data-ok="Sari — const reassign panna TypeError: Assignment to constant variable varum."
+       data-no="const reassign allow illa — JavaScript TypeError throw pannum, update pannaadhu."></p>
+  </div>
+
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">4. Test open panna URL-a correct-a store panra line edhu?</p>
+    <div class="quiz-options">
+      <button class="quiz-option"><code>const 'https://x.dev' = url ;</code></button>
+      <button class="quiz-option"><code>const url = 'https://x.dev' ;</code></button>
+      <button class="quiz-option"><code>const url == 'https://x.dev';</code></button>
+    </div>
+    <p class="quiz-feedback"
+       data-ok="Adhu dhaan — keyword, name, single =, value. Name left-la, oru equals sign."
+       data-no="Shape: keyword name = value. Name left, oru = (== illa), value right."></p>
+  </div>
+
+  <!-- ============================ SOURCE ============================ -->
+  <h2>Adutha idha padinga (primary source)</h2>
+  <p>Oru trusted teaching site-la irundhu clear-aana chinna explanation:</p>
+  <p>▸ <a href="https://javascript.info/variables" target="_blank" rel="noopener">
+    <strong>javascript.info — "Variables"</strong></a>. Top-la irukkura <em>variable</em>,
+    <code>let</code>, <code>const</code> sections mattum padinga. (<code>var</code>-a namma
+    later paapom — ippo skip pannalaam.)</p>
+  <p>Reference-ku backup: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const" target="_blank" rel="noopener">MDN — <code>const</code></a>.</p>
+
+  <!-- ============================ FOOTER ============================ -->
+  <div class="lesson-footer">
+    <div class="ask">
+      <strong>Naan unga teacher — enna venumnaalum kelunga.</strong> Oru line code, oru
+      vaarthai, illa oru quiz answer puriyala-na, chat-la kelunga. "Chinna kelvi"-nu
+      edhuvum illa; adhu dhaan idhoda whole point.
+    </div>
+
+    <p style="margin-top:1.4rem"><strong>Indha lesson-oda win:</strong> ippo neenga oru
+      value-a per pota box-la store panna mudiyum, and <code>const</code> vs
+      <code>let</code> correct-a choose panna mudiyum. Adutha atom: andha box-la enna
+      maadhiri values podalaam — strings, numbers, booleans.</p>
+
+    <div class="lesson-nav">
+      <a href="../reference/js-syntax.html">📄 JS quick-reference sheet</a>
+      <a href="0002-values-and-types.html">➡ Lesson 2 · Values &amp; types (adutha)</a>
+    </div>
+  </div>
+
+  <script src="../assets/quiz.js"></script>
+  <script src="../assets/var-demo.js"></script>
+</body>
+</html>
