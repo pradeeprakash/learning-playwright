@@ -67,21 +67,21 @@
     .lesson-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
     @media (max-width: 40rem) { .lesson-grid { grid-template-columns: 1fr; } }
     .lcard {
-      display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit;
-      border: 1px solid var(--rule); border-radius: 10px; padding: 0.6rem 0.8rem; background: #fff;
+      display: flex; align-items: center; gap: 0.6rem;
+      border: 1px solid var(--rule); border-radius: 10px; padding: 0.5rem 0.8rem; background: #fff;
       font-family: -apple-system, sans-serif; font-size: 0.95rem;
       transition: border-color 0.12s, background 0.12s;
     }
+    .lcard .lchk { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); cursor: pointer; flex: none; margin: 0; }
+    .lcard .lmain { display: flex; align-items: center; gap: 0.6rem; flex: 1; text-decoration: none; color: inherit; }
     .lcard .num { font-family: "SF Mono", Menlo, monospace; font-size: 0.75rem; color: var(--ink-soft); min-width: 2rem; }
     .lcard .ttl { flex: 1; }
     .lcard .dot { font-size: 0.95rem; }
-    .lcard.s-done  { }
-    .lcard.s-done .ttl { color: var(--ink-soft); }
-    .lcard.s-next  { border-color: var(--accent); background: var(--accent-dim); font-weight: 600; }
-    .lcard.s-locked { opacity: 0.6; }
-    .lcard.clickable { cursor: pointer; }
-    .lcard.clickable:hover { border-color: var(--accent); background: var(--accent-dim); }
-    .lcard.s-locked { cursor: default; }
+    .lcard.is-done .ttl { color: var(--ink-soft); text-decoration: line-through; }
+    .lcard.is-next { border-color: var(--accent); background: var(--accent-dim); }
+    .lcard.is-next .ttl { font-weight: 600; }
+    .lcard.no-file { opacity: 0.7; }
+    a.lmain.clickable:hover .ttl { color: var(--accent); text-decoration: underline; }
 
     /* ---- Notes ---- */
     .notes-area { position: relative; }
@@ -152,6 +152,8 @@
 
   <!-- ============================ LESSONS ============================ -->
   <h2 class="sec">Ellaa lessons — 4 phases 🗺️</h2>
+  <p style="font-size:0.9rem;color:var(--ink-soft);margin-top:0">Oru lesson mudinjadhum
+    left-la <strong>☑ tick</strong> pannunga — progress inge-ye track aagum (Claude illaama, endha laptop-lyum).</p>
   <div id="lessonHost"></div>
 
   <!-- ============================ QUICK LINKS ============================ -->
@@ -244,22 +246,19 @@
       'Innaikku oru lesson pannunga. Future theneshaa ungalukku nandri solluvaaru. ✨',
     ];
 
-    // ---------- Progress ----------
+    // ---------- Progress helpers (self-tracked in THIS browser via localStorage) ----------
     const total = LESSONS.length;
-    const done  = LESSONS.filter(l => l.status === 'done').length;
-    const pct   = Math.round((done / total) * 100);
-
-    // ring
-    (function () {
-      const r = 52, C = 2 * Math.PI * r;
-      const fg = document.getElementById('ringFg');
-      fg.setAttribute('stroke-dasharray', C.toFixed(1));
-      fg.setAttribute('stroke-dashoffset', C.toFixed(1));           // start empty
-      // animate to target after a tick
-      setTimeout(() => { fg.setAttribute('stroke-dashoffset', (C * (1 - pct / 100)).toFixed(1)); }, 100);
-      document.getElementById('ringPct').textContent = pct + '%';
-      document.getElementById('statDone').textContent = done + ' / ' + total;
-    })();
+    const DONE_KEY = 'pw_done';
+    function getDone() {
+      const raw = localStorage.getItem(DONE_KEY);
+      if (raw === null) {                       // first ever load → seed from teacher defaults
+        const seed = LESSONS.filter(l => l.status === 'done').map(l => l.n);
+        localStorage.setItem(DONE_KEY, JSON.stringify(seed));
+        return new Set(seed);
+      }
+      try { return new Set(JSON.parse(raw)); } catch (e) { return new Set(); }
+    }
+    function setDone(s) { localStorage.setItem(DONE_KEY, JSON.stringify([...s])); }
 
     // ---------- Motivational line ----------
     document.getElementById('motiv').textContent =
@@ -292,26 +291,37 @@
       document.getElementById('statStreak').textContent = streak;
     })();
 
-    // ---------- Continue card = the 'next' lesson (or first locked) ----------
-    (function () {
-      const next = LESSONS.find(l => l.status === 'next')
-                || LESSONS.find(l => l.status === 'locked') || LESSONS[0];
+    // ---------- Render: ring, counts, continue card, lesson grid ----------
+    const host   = document.getElementById('lessonHost');
+    const ringFg = document.getElementById('ringFg');
+    const RING_C = 2 * Math.PI * 52;
+    ringFg.setAttribute('stroke-dasharray', RING_C.toFixed(1));
+    ringFg.setAttribute('stroke-dashoffset', RING_C.toFixed(1));   // start empty, then animate
+
+    function render() {
+      const doneSet   = getDone();
+      const doneCount = LESSONS.filter(l => doneSet.has(l.n)).length;
+      const pct       = Math.round((doneCount / total) * 100);
+
+      // ring + count
+      ringFg.setAttribute('stroke-dashoffset', (RING_C * (1 - pct / 100)).toFixed(1));
+      document.getElementById('ringPct').textContent = pct + '%';
+      document.getElementById('statDone').textContent = doneCount + ' / ' + total;
+
+      // continue card = first not-done lesson
+      const next = LESSONS.find(l => !doneSet.has(l.n)) || LESSONS[LESSONS.length - 1];
       const card = document.getElementById('continueCard');
       document.getElementById('continueName').textContent = next.n + ' · ' + next.t;
       if (next.file) {
-        card.href = next.file;
+        card.href = next.file; card.style.cursor = 'pointer';
         document.getElementById('continueGo').textContent = 'Start pannunga →';
       } else {
         card.href = '#'; card.style.cursor = 'default';
         document.getElementById('continueGo').textContent = 'Innum ready aagala — seekiram varum 🔒';
-        card.addEventListener('click', e => e.preventDefault());
       }
-    })();
 
-    // ---------- Render lesson grid ----------
-    (function () {
-      const host = document.getElementById('lessonHost');
-      const DOT = { done: '✅', next: '▶️', locked: '🔒' };
+      // lesson grid (rebuilt each render so ticks reflect instantly)
+      host.innerHTML = '';
       [1,2,3,4].forEach(ph => {
         const block = document.createElement('div');
         block.className = 'phase-block';
@@ -322,19 +332,37 @@
         const grid = document.createElement('div');
         grid.className = 'lesson-grid';
         LESSONS.filter(l => l.phase === ph).forEach(l => {
-          const clickable = !!l.file;
-          const el = document.createElement(clickable ? 'a' : 'div');
-          el.className = 'lcard s-' + l.status + (clickable ? ' clickable' : '');
-          if (clickable) el.href = l.file;
-          el.innerHTML = '<span class="num">' + l.n + '</span>' +
-                         '<span class="ttl">' + l.t + '</span>' +
-                         '<span class="dot">' + DOT[l.status] + '</span>';
+          const isDone = doneSet.has(l.n);
+          const isNext = (l.n === next.n) && !isDone;
+          const icon   = isDone ? '✅' : (isNext ? '▶️' : (l.file ? '•' : '🔒'));
+          const el = document.createElement('div');
+          el.className = 'lcard' + (isDone ? ' is-done' : '') + (isNext ? ' is-next' : '') + (l.file ? '' : ' no-file');
+          const chk = '<input type="checkbox" class="lchk" data-id="' + l.n + '"' +
+                      (isDone ? ' checked' : '') + ' title="Mudinjaachu-nu mark panna / undo">';
+          const inner = '<span class="num">' + l.n + '</span>' +
+                        '<span class="ttl">' + l.t + '</span>' +
+                        '<span class="dot">' + icon + '</span>';
+          el.innerHTML = l.file
+            ? chk + '<a class="lmain clickable" href="' + l.file + '">' + inner + '</a>'
+            : chk + '<span class="lmain">' + inner + '</span>';
           grid.appendChild(el);
         });
         block.appendChild(grid);
         host.appendChild(block);
       });
-    })();
+    }
+
+    // tick / untick a lesson → save + re-render
+    host.addEventListener('change', function (e) {
+      if (!e.target.classList.contains('lchk')) return;
+      const s = getDone();
+      if (e.target.checked) s.add(e.target.getAttribute('data-id'));
+      else s.delete(e.target.getAttribute('data-id'));
+      setDone(s);
+      render();
+    });
+
+    render();
 
     // ---------- Notes (localStorage autosave) ----------
     (function () {

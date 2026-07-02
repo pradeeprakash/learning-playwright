@@ -7,6 +7,38 @@ Playwright + JS/TS automation engineer.
 Lessons are taught step-by-step in **Tanglish** (Tamil + English) with beautiful,
 interactive HTML lessons.
 
+## 🚀 Getting started on any computer (no Claude needed)
+
+```bash
+# 1. Clone the repo
+git clone https://github.com/pradeeprakash/learning-playwright.git
+cd learning-playwright
+
+# 2. Open the learning dashboard — this is all you need for the lessons.
+#    (No install required; lessons are plain HTML.)
+open learning/index.html         # macOS
+start learning\index.html        # Windows
+xdg-open learning/index.html     # Linux
+```
+
+That's it for studying. Open the dashboard, click **Continue**, do the lesson, and
+**tick each lesson done** on the dashboard — your progress, streak, and notes are saved
+automatically in that browser.
+
+### To also run the Playwright tests (optional)
+
+```bash
+npm install                # install dependencies (needs Node.js v18+)
+npx playwright install     # download the browsers Playwright drives
+npx playwright test        # run all tests (headless)
+npx playwright test --ui   # interactive UI mode — best for learning
+```
+
+> **Progress tracking:** the dashboard saves progress/streak/notes in your **browser's
+> localStorage** — so it works fully offline, without Claude. Note this is **per-device**:
+> progress ticked on one laptop is not automatically synced to another. On a new laptop
+> you start fresh and tick as you go.
+
 ## 📚 Learning workspace
 
 Open **[`learning/index.html`](learning/index.html)** — a dashboard with:
