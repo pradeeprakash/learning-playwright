@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 10 · Promises &amp; async/await</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/diagrams.css">
+</head>
+<body>
+  <div class="topbar">
+    <a class="home-link" href="../index.html">🏠 Home</a>
+    <a class="home-link" href="0009-loops.html" style="background:none">← Lesson 9</a>
+  </div>
+
+  <p class="kicker">Playwright + JavaScript · Lesson 10 · JavaScript Basics</p>
+  <h1>Promises &amp; <code>async</code> / <code>await</code></h1>
+  <p class="subtitle">Browser work <em>time edukkum</em>. Adha wait panna JavaScript-ku
+    special syntax venum — Playwright ellam idhula dhaan.</p>
+
+  <h2>Idhu ungalukku yen mukkiyam</h2>
+  <p>Ellaa Playwright line-um inga madhiri:</p>
+  <pre><code><span class="kw">await</span> page.goto(<span class="str">'https://playwright.dev/'</span>);
+<span class="kw">await</span> page.getByRole(<span class="str">'link'</span>, { name: <span class="str">'Get started'</span> }).click();
+<span class="kw">await</span> expect(page.getByRole(<span class="str">'heading'</span>)).toBeVisible();</code></pre>
+  <p><code>await</code> illaati — page load aagala, click aagala — <strong>race condition</strong>,
+    flaky test. So <code>await</code> mandatory.</p>
+
+  <h2>Async = "later finish aagum"</h2>
+  <p>Page load, network, click — idhellam <strong>Promise</strong> return pannum:
+    "ippo start panniten, mudinjadhukku apram ready."</p>
+
+  <pre><code>test(<span class="str">'title'</span>, <span class="kw">async</span> ({ page }) => {
+  <span class="c">//     ▲ async keyword — andha function-la await use panna mudiyum</span>
+  <span class="kw">await</span> page.goto(<span class="str">'https://playwright.dev/'</span>);
+  <span class="c">// ▲ await = "indha line mudiyura varaikkum wait pannu"</span>
+});</code></pre>
+
+  <h2>Step-through demo</h2>
+  <div class="async-bench" id="asyncBench">
+    <button class="try-btn" data-run>▶ Test steps run pannu (simulated)</button>
+    <div class="async-steps">
+      <div class="async-step" data-step="await page.goto(...) — page load wait…">1. await page.goto(...)</div>
+      <div class="async-step" data-step="await click — button ready wait…">2. await getByRole(...).click()</div>
+      <div class="async-step" data-step="await expect — assertion wait…">3. await expect(...).toBeVisible()</div>
+    </div>
+    <p class="async-log" data-log>Run pannunga…</p>
+  </div>
+
+  <div class="callout">
+    <span class="label">Golden rules</span>
+    <strong>1.</strong> Playwright <code>page.*</code> and <code>expect</code> — <code>await</code> pannunga.<br>
+    <strong>2.</strong> <code>await</code> use panna function <code>async</code> aagirukkanum.<br>
+    <strong>3.</strong> Playwright auto-wait pannum — but <code>await</code> still venum (line order).
+  </div>
+
+  <div class="callout tip">
+    <span class="label">Tester analogy</span>
+    Manual-la "page load aagattum" nu wait panreenga. <code>await</code> = code-la adhe wait.
+  </div>
+
+  <h2>Ungala neengale check pannunga</h2>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">1. <code>await page.goto(url)</code> — await enna?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">URL-a delete pannum</button>
+      <button class="quiz-option">goto mudiyura varaikkum wait pannum</button>
+      <button class="quiz-option">Browser-a close pannum</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — await = wait for async work to finish." data-no="await pauses until that Promise completes (page loaded)."></p>
+  </div>
+  <div class="quiz" data-answer="0">
+    <p class="quiz-q">2. Function-la await use panna mudiyum-na, function-kku enna venum?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">async keyword</button>
+      <button class="quiz-option">wait keyword</button>
+      <button class="quiz-option">promise keyword</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Correct — async function { await … }" data-no="Only async functions can use await inside."></p>
+  </div>
+  <div class="quiz" data-answer="2">
+    <p class="quiz-q">3. await skip panna Playwright test-la enna aagum?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">Test always faster + stable</button>
+      <button class="quiz-option">Edhuvum change aagadhu</button>
+      <button class="quiz-option">Flaky failures — steps order miss aagalam</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Aamaa — await illama race conditions, random fails." data-no="Without await, next line runs before browser finishes → flaky tests."></p>
+  </div>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">4. Valid Playwright test shape edhu?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">test('x', ({ page }) => { page.goto(url); })</button>
+      <button class="quiz-option">test('x', async ({ page }) => { await page.goto(url); })</button>
+      <button class="quiz-option">test('x') => await page.goto(url)</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — async callback + await on actions." data-no="test('name', async ({ page }) => { await page.goto(...); });"></p>
+  </div>
+
+  <h2>Adutha idha padinga</h2>
+  <p>▸ <a href="https://javascript.info/async-await" target="_blank" rel="noopener"><strong>javascript.info — async/await</strong></a><br>
+  ▸ <a href="https://playwright.dev/docs/test-assertions" target="_blank" rel="noopener">Playwright — assertions</a> (preview)</p>
+
+  <div class="lesson-footer">
+    <div class="ask"><strong>Naan unga teacher — enna venumnaalum kelunga.</strong></div>
+    <p style="margin-top:1.4rem"><strong>Win:</strong> async/await meaning, Playwright-la mandatory pattern. <strong>Phase 1 complete!</strong> Adutha: Playwright install &amp; run tests (L11).</p>
+    <div class="lesson-nav">
+      <a href="0009-loops.html">← Lesson 9</a>
+      <a href="../reference/js-syntax.html">📄 Cheat sheet</a>
+      <a class="locked" href="#" onclick="return false" title="Lesson 12 innum ready aagala">🔒 Lesson 12 · Test structure (Phase 2)</a>
+      <a href="0011-install-run-tests.html">➡ Lesson 11 · Install &amp; run (preview)</a>
+    </div>
+  </div>
+  <script src="../assets/quiz.js"></script>
+  <script src="../assets/async-demo.js"></script>
+</body>
+</html>

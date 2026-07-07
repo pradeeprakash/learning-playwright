@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 8 · Conditionals (if / else)</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/diagrams.css">
+</head>
+<body>
+  <div class="topbar">
+    <a class="home-link" href="../index.html">🏠 Home</a>
+    <a class="home-link" href="0007-objects.html" style="background:none">← Lesson 7</a>
+  </div>
+
+  <p class="kicker">Playwright + JavaScript · Lesson 8 · JavaScript Basics</p>
+  <h1>Conditionals — <code>if</code> / <code>else</code></h1>
+  <p class="subtitle">Condition true-na oru block run aagum, false-na vera block (illa skip).</p>
+
+  <h2>Idhu ungalukku yen mukkiyam</h2>
+  <p>Tests-la decisions venum: "logged in-na dashboard check pannu, illana login page."
+    Adhukku <code>if</code>:</p>
+  <pre><code><span class="kw">if</span> (isLoggedIn === <span class="str">true</span>) {
+  <span class="kw">await</span> expect(page.getByText(<span class="str">'Dashboard'</span>)).toBeVisible();
+} <span class="kw">else</span> {
+  <span class="kw">await</span> expect(page.getByText(<span class="str">'Sign in'</span>)).toBeVisible();
+}</code></pre>
+
+  <h2>Shape</h2>
+  <pre><code><span class="kw">if</span> (condition) {
+  <span class="c">// condition true-na inga run</span>
+} <span class="kw">else</span> {
+  <span class="c">// false-na inga run</span>
+}</code></pre>
+
+  <div class="flow">
+    <svg viewBox="0 0 400 200" role="img" aria-label="if condition true run block A else run block B">
+      <path class="fline" d="M200,55 L100,105" />
+      <path class="fline" d="M200,55 L300,105" style="animation-delay:.1s" />
+      <rect class="fnode-q" x="100" y="10" width="200" height="45" rx="10" stroke-width="2"/>
+      <text class="ftitle q" x="200" y="38" text-anchor="middle">condition true-a?</text>
+      <text class="flabel" x="130" y="92" text-anchor="middle">Aamaa →</text>
+      <text class="flabel" x="272" y="92" text-anchor="middle">← Illa</text>
+      <rect class="fnode-c" x="25" y="105" width="150" height="70" rx="10" stroke-width="2"/>
+      <text class="ftitle c" x="100" y="145" text-anchor="middle">if block</text>
+      <rect class="fnode-l" x="225" y="105" width="150" height="70" rx="10" stroke-width="2"/>
+      <text class="ftitle l" x="300" y="145" text-anchor="middle">else block</text>
+    </svg>
+  </div>
+
+  <div class="callout tip">
+    <span class="label">Parentheses</span>
+    Condition <code>( )</code> ku inside irukkanum: <code>if (count === 3)</code>
+  </div>
+
+  <h2>Ungala neengale check pannunga</h2>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">1. Condition check panna keyword?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">when</button>
+      <button class="quiz-option">if</button>
+      <button class="quiz-option">check</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — if (condition) { }" data-no="JavaScript uses if for conditionals."></p>
+  </div>
+  <div class="quiz" data-answer="0">
+    <p class="quiz-q">2. <code>if (x === 5) { … } else { … }</code> — x is 3. Edhu run aagum?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">else block — condition false</button>
+      <button class="quiz-option">if block — number compare aagum</button>
+      <button class="quiz-option">Rendum run aagum</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Correct — 3 !== 5, so else." data-no="Condition false → else block (if no else, skip)."></p>
+  </div>
+  <div class="quiz" data-answer="2">
+    <p class="quiz-q">3. Valid if statement edhu?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">if retries === 3 { }</button>
+      <button class="quiz-option">if retries = 3 { }</button>
+      <button class="quiz-option">if (retries === 3) { }</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Aamaa — if ( ) with === compare." data-no="if (condition) — parentheses required; === for compare."></p>
+  </div>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">4. else block eppo run aagum?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">if condition true-na</button>
+      <button class="quiz-option">if condition false-na</button>
+      <button class="quiz-option">eppovum rendum</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — else = if failed." data-no="else runs when if condition is false."></p>
+  </div>
+
+  <h2>Adutha idha padinga</h2>
+  <p>▸ <a href="https://javascript.info/ifelse" target="_blank" rel="noopener"><strong>javascript.info — if/else</strong></a></p>
+
+  <div class="lesson-footer">
+    <div class="ask"><strong>Naan unga teacher — enna venumnaalum kelunga.</strong></div>
+    <p style="margin-top:1.4rem"><strong>Win:</strong> if/else decisions write panna mudiyum. Adutha: <em>loops</em>.</p>
+    <div class="lesson-nav">
+      <a href="0007-objects.html">← Lesson 7</a>
+      <a href="../reference/js-syntax.html">📄 Cheat sheet</a>
+      <a href="0009-loops.html">➡ Lesson 9 · Loops</a>
+    </div>
+  </div>
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>

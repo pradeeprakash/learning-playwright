@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 7 · Objects</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/diagrams.css">
+</head>
+<body>
+  <div class="topbar">
+    <a class="home-link" href="../index.html">🏠 Home</a>
+    <a class="home-link" href="0006-arrays.html" style="background:none">← Lesson 6</a>
+  </div>
+
+  <p class="kicker">Playwright + JavaScript · Lesson 7 · JavaScript Basics</p>
+  <h1>Objects — key/value pairs <code>{ }</code></h1>
+  <p class="subtitle">Labelled data — oru per (key), oru value. Test user, config, Playwright
+    <code>page</code> fixture — objects dhaan.</p>
+
+  <h2>Idhu ungalukku yen mukkiyam</h2>
+  <p>Playwright test-la:</p>
+  <pre><code>test(<span class="str">'login'</span>, <span class="kw">async</span> ({ page }) => { … });</code></pre>
+  <p><code>{ page }</code> — oru <strong>object</strong>-la irundhu <code>page</code> key-a
+    eduthurom (destructuring — later deep). Objects = named fields.</p>
+
+  <h2>Object shape</h2>
+  <pre><code><span class="kw">const</span> user = {
+  username: <span class="str">'testuser'</span>,
+  password: <span class="str">'secret123'</span>,
+  isAdmin: <span class="str">false</span>
+};
+
+user.username;   <span class="c">// 'testuser' — dot notation</span>
+user[<span class="str">'password'</span>]; <span class="c">// 'secret123' — bracket notation</span></code></pre>
+
+  <div class="obj-grid">
+    <span class="k">username</span><span class="v">'testuser'</span>
+    <span class="k">password</span><span class="v">'secret123'</span>
+    <span class="k">isAdmin</span><span class="v">false</span>
+  </div>
+
+  <h2>Test data example</h2>
+  <pre><code><span class="kw">const</span> config = {
+  baseURL: <span class="str">'https://playwright.dev/'</span>,
+  timeout: <span class="str">30000</span>
+};
+<span class="kw">await</span> page.goto(config.baseURL);</code></pre>
+
+  <div class="callout tip">
+    <span class="label">Array vs object</span>
+    Array = ordered list (<code>[ ]</code>). Object = named fields (<code>{ }</code>).
+    Same index-ku array, same label-ku object.
+  </div>
+
+  <h2>Ungala neengale check pannunga</h2>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">1. Object syntax edhu?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">[ key: value ]</button>
+      <button class="quiz-option">{ key: value }</button>
+      <button class="quiz-option">&lt; key: value &gt;</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — curly braces { }." data-no="Objects use { key: value } syntax."></p>
+  </div>
+  <div class="quiz" data-answer="0">
+    <p class="quiz-q">2. <code>user.name</code> enna panradhu?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">user object-la 'name' key-oda value-a read pannum</button>
+      <button class="quiz-option">user-a delete pannum</button>
+      <button class="quiz-option">name variable-a create pannum</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Correct — dot notation property access." data-no="obj.key reads that property's value."></p>
+  </div>
+  <div class="quiz" data-answer="2">
+    <p class="quiz-q">3. Playwright <code>{ page }</code> — page enna?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">Oru string — test name</button>
+      <button class="quiz-option">Oru number — timeout</button>
+      <button class="quiz-option">Object property — browser page handle</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Aamaa — fixtures object-la page property." data-no="{ page } = object-la irukkura page property-a use pannrom."></p>
+  </div>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">4. Multiple test users store panna best structure?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">One giant string with all names</button>
+      <button class="quiz-option">Object with labelled fields (username, password)</button>
+      <button class="quiz-option">Single number</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — labelled fields = object." data-no="Named fields → object { username, password }."></p>
+  </div>
+
+  <h2>Adutha idha padinga</h2>
+  <p>▸ <a href="https://javascript.info/object" target="_blank" rel="noopener"><strong>javascript.info — Objects</strong></a></p>
+
+  <div class="lesson-footer">
+    <div class="ask"><strong>Naan unga teacher — enna venumnaalum kelunga.</strong></div>
+    <p style="margin-top:1.4rem"><strong>Win:</strong> object create, dot access, test data pattern. Adutha: <em>conditionals</em>.</p>
+    <div class="lesson-nav">
+      <a href="0006-arrays.html">← Lesson 6</a>
+      <a href="../reference/js-syntax.html">📄 Cheat sheet</a>
+      <a href="0008-conditionals.html">➡ Lesson 8 · Conditionals</a>
+    </div>
+  </div>
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>

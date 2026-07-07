@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playwright Commands Quick-Reference</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/diagrams.css">
+  <style>
+    body { font-size: 1.05rem; }
+    .ref-card { border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; background: #fff; }
+    .ref-card h3 { margin-top: 0; }
+    .from { font-size: 0.8rem; color: var(--ink-soft); font-family: -apple-system, sans-serif; }
+  </style>
+</head>
+<body>
+  <div class="topbar"><a class="home-link" href="../index.html">🏠 Home</a></div>
+  <p class="kicker">Playwright · Reference</p>
+  <h1>Playwright CLI commands</h1>
+  <p class="subtitle">Lesson 11 compressed — install, run, debug.</p>
+
+  <div class="ref-card">
+    <h3>First-time setup</h3>
+    <p class="from">From Lesson 11</p>
+<pre><code>npm install
+npx playwright install chromium</code></pre>
+  </div>
+
+  <div class="ref-card">
+    <h3>Run tests</h3>
+    <p class="from">From Lesson 11</p>
+<pre><code>npx playwright test              <span class="c"># headless, all tests</span>
+npx playwright test --headed     <span class="c"># visible browser</span>
+npx playwright test --ui         <span class="c"># interactive UI (learning)</span>
+npx playwright test example      <span class="c"># filename filter</span>
+npx playwright test --debug      <span class="c"># step-through inspector</span>
+npx playwright show-report       <span class="c"># HTML report after run</span></code></pre>
+  </div>
+
+  <div class="ref-card">
+    <h3>Project layout</h3>
+    <p class="from">From Lesson 11</p>
+    <p style="margin-bottom:0"><code>tests/*.spec.js</code> · <code>playwright.config.js</code> · <code>package.json</code></p>
+  </div>
+
+  <div class="lesson-footer">
+    <div class="lesson-nav">
+      <a href="../lessons/0011-install-run-tests.html">← Lesson 11</a>
+      <a href="js-syntax.html">📄 JS cheat sheet</a>
+      <a href="playwright-locators.html">Locators sheet</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -51,8 +51,11 @@ Open **[`learning/index.html`](learning/index.html)** — a dashboard with:
 
 Lessons so far:
 
-1. [Variables — `const` / `let`](learning/lessons/0001-variables-const-let.html) ✅
-2. [Values & types — string, number, boolean](learning/lessons/0002-values-and-types.html)
+**Phase 1 — JavaScript** (L1–L10): variables, types, operators, functions, arrays, objects, conditionals, loops, async/await.
+
+**Phase 2 — Playwright** (started): [L11 Install & run tests](learning/lessons/0011-install-run-tests.html).
+
+Open the [dashboard](learning/index.html) for the full list — tick each lesson done as you finish.
 
 ## 🧪 Playwright project
 

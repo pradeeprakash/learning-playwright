@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 3 · Operators &amp; comparisons</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/diagrams.css">
+</head>
+<body>
+  <div class="topbar">
+    <a class="home-link" href="../index.html">🏠 Home</a>
+    <a class="home-link" href="0002-values-and-types.html" style="background:none">← Lesson 2</a>
+  </div>
+
+  <p class="kicker">Playwright + JavaScript · Lesson 3 · JavaScript Basics</p>
+  <h1>Operators &amp; comparisons — <code>===</code>, <code>&gt;</code>, <code>+</code></h1>
+  <p class="subtitle">Values-a <em>compare</em> pannalaam, <em>math</em> pannalaam.
+    Test assertions-la idhu daily use aagum.</p>
+
+  <h2>Idhu ungalukku yen mukkiyam</h2>
+  <p>Manual testing-la neenga expected vs actual compare panreenga. Code-la adhu
+    <code>===</code>, <code>&gt;</code> operators. Playwright-la
+    <code>expect(count).toBe(3)</code> — andha <code>toBe</code> ku inside comparison logic irukku.</p>
+
+  <h2>Comparison operators</h2>
+  <pre><code><span class="kw">const</span> a = 5;
+<span class="kw">const</span> b = 10;
+
+a === b   <span class="c">// false — equal-a?</span>
+a !== b   <span class="c">// true  — not equal-a?</span>
+a &lt; b    <span class="c">// true  — less than-a?</span>
+a &gt; b    <span class="c">// false</span>
+a &lt;= 5   <span class="c">// true</span>
+a &gt;= 5   <span class="c">// true</span></code></pre>
+
+  <div class="callout tip">
+    <span class="label">Golden rule</span>
+    Tests-la <strong><code>===</code></strong> use pannunga (triple equals). Value <em>and</em> type
+    rendum match aaganum. <code>==</code> (double) avoid — confusing coercion varum.
+  </div>
+
+  <h2><code>===</code> vs <code>==</code> — live demo</h2>
+  <p>Next pair button-a press panni paarunga:</p>
+  <div class="ops-bench" id="opsBench">
+    <div class="ops-pair">
+      <span class="ops-val" data-val-a>…</span>
+      <span class="ops-vs">vs</span>
+      <span class="ops-val" data-val-b>…</span>
+    </div>
+    <div class="ops-results">
+      <div><div class="ops-label">a === b</div><div class="ops-result" data-out-strict>…</div></div>
+      <div><div class="ops-label">a == b</div><div class="ops-result" data-out-loose>…</div></div>
+    </div>
+    <p data-note style="font-size:0.88rem;color:var(--ink-soft);margin:0.7rem 0 0"></p>
+    <button class="try-btn" data-next style="margin-top:0.6rem">Next pair →</button>
+  </div>
+
+  <h2>Math &amp; string operators</h2>
+  <pre><code><span class="kw">const</span> sum = 2 + 3;           <span class="c">// 5 (numbers)</span>
+<span class="kw">const</span> msg = <span class="str">'Hello'</span> + <span class="str">' World'</span>; <span class="c">// 'Hello World' (join text)</span>
+<span class="kw">const</span> bad  = <span class="str">'5'</span> + 2;         <span class="c">// '52' — string wins! (gotcha)</span></code></pre>
+
+  <h2>Ungala neengale check pannunga</h2>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">1. Strict equality check panna edhu use pannanum?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">== (double equals)</button>
+      <button class="quiz-option">=== (triple equals)</button>
+      <button class="quiz-option">= (single equals)</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — === value + type rendum check pannum." data-no="Tests-la === use pannunga. = assignment-ku dhaan."></p>
+  </div>
+  <div class="quiz" data-answer="2">
+    <p class="quiz-q">2. <code>5 === '5'</code> result enna?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">true — rendum five dhaan</button>
+      <button class="quiz-option">undefined — compare panna mudiyaadhu</button>
+      <button class="quiz-option">false — type different (number vs string)</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Correct — === type-um paakum. Number ≠ string." data-no="=== strict: 5 number, '5' string — types differ, so false."></p>
+  </div>
+  <div class="quiz" data-answer="0">
+    <p class="quiz-q">3. <code>'5' + 2</code> enna result?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">'52' — string join aagum</button>
+      <button class="quiz-option">7 — math add aagum</button>
+      <button class="quiz-option">Error throw aagum</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Aamaa — oru string + number = text join ('52')." data-no="+ la oru operand string-na join aagum, math illa. '5' + 2 → '52'."></p>
+  </div>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">4. Retry count 3-ku equal-a check panna?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">retries == 3</button>
+      <button class="quiz-option">retries === 3</button>
+      <button class="quiz-option">retries = 3</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — compare-ku === ; = assignment dhaan." data-no="=== compare. = value assign. retries === 3 dhaan correct."></p>
+  </div>
+
+  <h2>Adutha idha padinga</h2>
+  <p>▸ <a href="https://javascript.info/comparison" target="_blank" rel="noopener"><strong>javascript.info — Comparisons</strong></a></p>
+
+  <div class="lesson-footer">
+    <div class="ask"><strong>Naan unga teacher — enna venumnaalum kelunga.</strong></div>
+    <p style="margin-top:1.4rem"><strong>Win:</strong> <code>===</code>, <code>!==</code>, <code>&lt;</code>, <code>&gt;</code> use panni values compare panna mudiyum. Adutha: <em>functions</em>.</p>
+    <div class="lesson-nav">
+      <a href="0002-values-and-types.html">← Lesson 2 · Values &amp; types</a>
+      <a href="../reference/js-syntax.html">📄 Cheat sheet</a>
+      <a href="0004-functions.html">Lesson 4 · Functions (preview) →</a>
+    </div>
+  </div>
+  <script src="../assets/quiz.js"></script>
+  <script src="../assets/ops-demo.js"></script>
+</body>
+</html>

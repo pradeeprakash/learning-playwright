@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 13 · Locators — getByRole + XPath fallback</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/diagrams.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <a class="home-link" href="../index.html">🏠 Home</a>
+    <a class="home-link" href="#" onclick="return false" title="Lesson 12 innum ready aagala" style="background:none;opacity:0.75;cursor:default">← Lesson 12</a>
+  </div>
+
+  <p class="kicker">Playwright + JavaScript · Lesson 13 · Playwright Basics</p>
+  <h1>Locators: <span class="loc-tag role">getByRole</span>
+    <span class="loc-tag label">getByLabel</span>
+    <span class="loc-tag text">getByText</span>
+    + <span class="loc-tag xpath">XPath fallback</span></h1>
+  <p class="subtitle">Test-la oru button illa input-a <em>kandupidikka</em> edhuvum use
+    pannanum? Playwright-ku oru <strong>locator</strong> venum — adhu dhaan element-a
+    point pannura address.</p>
+
+  <!-- ============================ HOOK ============================ -->
+  <h2>Idhu ungalukku yen mukkiyam</h2>
+  <p>Manual testing-la neenga already idha panreenga — "Sign in button-a click pannu",
+    "Username field-la type pannu". Automation-la adhu oru <strong>locator</strong>-a
+    code-la ezhudhanum. Locator thappa na test fail aagum — element kedaikaadhu-nu
+    error varum.</p>
+
+  <p>Unga <code>tests/example.spec.js</code>-la already oru locator irukku:</p>
+
+  <pre><code><span class="kw">await</span> page.getByRole(<span class="str">'link'</span>, { name: <span class="str">'Get started'</span> }).click();</code></pre>
+
+  <p>Ippadi <strong>user madhiri</strong> element-a kandupidikkardhu Playwright-oda best
+    practice. XPath interview-la kelvaanga — adhukku <strong>fallback basics</strong>-um
+    indha lesson-la irukku.</p>
+
+  <!-- ============================ PART 1: WHAT IS A LOCATOR ============================ -->
+  <h2>Locator enna?</h2>
+  <p>Locator-na oru <strong>search query</strong> madhiri — page-la irukkura elements-la
+    edhavadhu onnu match aagutha-nu Playwright check pannum. Match aana element-la
+    <code>click()</code>, <code>fill()</code>, <code>expect(...).toBeVisible()</code>
+    panna mudiyum.</p>
+
+  <div class="callout tip">
+    <span class="label">Tester analogy</span>
+    Manual-la: "blue Submit button" nu sonneenga. Automation-la: adhe idea-a code-la
+    ezhudhurom — but machine-ku precise-a theriyanum.
+  </div>
+
+  <!-- ============================ PRIORITY LADDER ============================ -->
+  <h2>Locator priority ladder — edhukku mudhalla try pannanum</h2>
+  <p>Oru element-a kandupidikka <strong>ippadi order-la</strong> try pannunga. Mel irukkura
+    methods usually stable + readable.</p>
+
+  <div class="loc-ladder">
+    <div class="loc-step is-best"><span class="rank">1</span><span><span class="loc-tag role">getByRole</span> — button, link, heading, checkbox… + name</span></div>
+    <div class="loc-step is-best"><span class="rank">2</span><span><span class="loc-tag label">getByLabel</span> — form field-ku attach aana label text</span></div>
+    <div class="loc-step is-best"><span class="rank">3</span><span><span class="loc-tag text">getByText</span> / <code>getByPlaceholder</code> — visible text</span></div>
+    <div class="loc-step"><span class="rank">4</span><span><code>getByTestId</code> — dev team <code>data-testid</code> kudutha irundha</span></div>
+    <div class="loc-step"><span class="rank">5</span><span>CSS selector — <code>page.locator('.submit-btn')</code></span></div>
+    <div class="loc-step is-fallback"><span class="rank">6</span><span><span class="loc-tag xpath">XPath</span> — <strong>last resort</strong> (legacy apps, interview)</span></div>
+  </div>
+
+  <p style="font-size:0.92rem;color:var(--ink-soft);font-style:italic">
+    Nyabagam: <strong>Role first, XPath when stuck.</strong></p>
+
+  <!-- ============================ GETBYROLE ============================ -->
+  <h2>Part 1 · <span class="loc-tag role">getByRole</span> — daily driver</h2>
+  <p>Browser accessibility tree-la element-ku oru <strong>role</strong> irukkum:
+    <code>button</code>, <code>link</code>, <code>heading</code>, <code>textbox</code>…
+    Playwright adha use pannum — user eppadi page-a perceive panraanga-nu adhe
+    madhiri.</p>
+
+  <pre><code><span class="c">// "Sign in" text irukkura button-a kandupidikku</span>
+<span class="kw">await</span> page.getByRole(<span class="str">'button'</span>, { name: <span class="str">'Sign in'</span> }).click();
+
+<span class="c">// "Get started" link (unga example.spec.js madhiri)</span>
+<span class="kw">await</span> page.getByRole(<span class="str">'link'</span>, { name: <span class="str">'Get started'</span> }).click();
+
+<span class="c">// Heading visible-a irukka-nu check</span>
+<span class="kw">await</span> expect(page.getByRole(<span class="str">'heading'</span>, { name: <span class="str">'Installation'</span> })).toBeVisible();</code></pre>
+
+  <div class="def">
+    <dt>role</dt><dd>Element type — <code>button</code>, <code>link</code>, <code>heading</code>, <code>checkbox</code>…</dd>
+    <dt>name</dt><dd>User-ku theriyura label/text — button-la ezhudhirukkura per.</dd>
+  </div>
+
+  <!-- ============================ GETBYLABEL / GETBYTEXT ============================ -->
+  <h2><span class="loc-tag label">getByLabel</span> &amp; <span class="loc-tag text">getByText</span></h2>
+
+  <p><strong>getByLabel</strong> — form field-ku <code>&lt;label&gt;</code> attach aana
+    apps-la super useful. Label text-a use pannunga:</p>
+
+  <pre><code><span class="kw">await</span> page.getByLabel(<span class="str">'Username'</span>).fill(<span class="str">'testuser'</span>);
+<span class="kw">await</span> page.getByLabel(<span class="str">'Password'</span>).fill(<span class="str">'secret123'</span>);</code></pre>
+
+  <p><strong>getByText</strong> — page-la theriyura exact/partial text-a match pannum.
+    Links, messages, labels-ku use pannalaam:</p>
+
+  <pre><code><span class="kw">await</span> page.getByText(<span class="str">'Forgot password?'</span>).click();</code></pre>
+
+  <!-- ============================ INTERACTIVE BENCH ============================ -->
+  <h2>Try pannunga — locator playground</h2>
+  <p>Keezha oru chinna login form irukku. Right side-la oru strategy-a click pannunga —
+    edhu highlight aagudhu, enna code ezhudhanum-nu paarunga:</p>
+
+  <div class="loc-bench" id="locatorBench">
+    <div class="loc-bench-grid">
+      <div>
+        <h4>Mini page (fake login form)</h4>
+        <div class="loc-page">
+          <form id="login-form">
+            <p class="loc-form-title">Sign in</p>
+            <label for="u">Username</label>
+            <input id="u" type="text" name="username" data-loc="username" placeholder="Enter username">
+            <label for="p">Password</label>
+            <input id="p" type="password" name="password" data-loc="password" placeholder="Enter password">
+            <button type="button" data-loc="signin-btn">Sign in</button>
+            <a href="#" data-loc="forgot">Forgot password?</a>
+          </form>
+        </div>
+      </div>
+      <div>
+        <h4>Strategy pick pannunga</h4>
+        <div class="loc-strategy-btns">
+          <button type="button" data-strategy="role">getByRole('button', …)</button>
+          <button type="button" data-strategy="label">getByLabel('Username')</button>
+          <button type="button" data-strategy="text">getByText('Forgot password?')</button>
+          <button type="button" data-strategy="xpath">XPath //button[text()=…]</button>
+          <button type="button" data-strategy="xpathAttr">XPath //input[@name=…]</button>
+        </div>
+        <div class="loc-code-out">Oru button-a click pannunga…</div>
+        <p class="loc-hint">Strategy select pannunga — code + explanation inge varum.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ PART 2: XPATH ============================ -->
+  <h2>Part 2 · <span class="loc-tag xpath">XPath</span> — fallback + interview</h2>
+  <p>XPath (XML Path Language)-na HTML tree-la oru <strong>path</strong> ezhudhi
+    element-a kandupidikka oru language. Selenium-la romba common — interviews-la
+    "What is XPath?"-nu kelvaanga.</p>
+
+  <p>Playwright-la XPath use panna:</p>
+
+  <pre><code><span class="kw">await</span> page.locator(<span class="str">'xpath=//button[text()="Sign in"]'</span>).click();</code></pre>
+
+  <div class="callout">
+    <span class="label">Important rule</span>
+    Daily work-la <code>getByRole</code> mudhalla try pannunga. XPath mattum
+    <strong>stuck aana podhu</strong> — legacy app, role illa, parent/sibling venum-na.
+  </div>
+
+  <h3>Moonu common XPath patterns (itha dhaan nyabagam vachiko)</h3>
+
+  <pre><code><span class="c">// 1. Tag — page-la ella button-um</span>
+//button
+
+<span class="c">// 2. Attribute — name="username" irukkura input</span>
+//input[@name='username']
+
+<span class="c">// 3. Visible text — "Sign in" ezhudhirukkura button</span>
+//button[text()='Sign in']
+
+<span class="c">// 4. Sibling — label kitta irukkura input (XPath strength)</span>
+//label[text()='Email']/following-sibling::input</code></pre>
+
+  <div class="def">
+    <dt><code>//</code></dt><dd>Page-la <strong>engayum</strong> search pannu (relative path).</dd>
+    <dt><code>@</code></dt><dd>Attribute — <code>@name</code>, <code>@id</code>, <code>@class</code>.</dd>
+    <dt><code>text()</code></dt><dd>Element-la user-ku theriyura text.</dd>
+  </div>
+
+  <!-- DOM tree explorer -->
+  <h3>DOM tree explorer — XPath path eppadi work aagudhu</h3>
+  <p>Tree-la oru node-a click pannunga — adhukku match aana XPath inge varum, form-la
+    element highlight aagum:</p>
+
+  <div class="dom-tree" id="domTree">
+    <div>&lt;html&gt;</div>
+    <div class="tree-line">&lt;body&gt;</div>
+    <div class="tree-line">&lt;form <span data-tree-node="form">id="login-form"</span>&gt;</div>
+    <div class="tree-line">&lt;input <span data-tree-node="username">name="username"</span> /&gt;</div>
+    <div class="tree-line">&lt;input <span data-tree-node="password">name="password"</span> /&gt;</div>
+    <div class="tree-line">&lt;button <span data-tree-node="signin">text()="Sign in"</span>&gt;</div>
+    <div class="tree-line">&lt;a <span data-tree-node="forgot">text()="Forgot password?"</span>&gt;</div>
+  </div>
+  <div class="xpath-out" id="xpathOut">Node-a click pannunga…</div>
+
+  <!-- Side by side compare -->
+  <h3>Same button — rendu vazhi</h3>
+  <div class="compare-grid">
+    <div class="compare-card preferred">
+      <h4>✅ Preferred — getByRole</h4>
+      <pre style="margin:0;border:none;padding:0;background:none"><code>page.getByRole(<span class="str">'button'</span>, {
+  name: <span class="str">'Sign in'</span>
+})</code></pre>
+      <p style="font-size:0.88rem;margin:0.5rem 0 0">Readable. Accessibility-based. Playwright recommend pannum.</p>
+    </div>
+    <div class="compare-card fallback">
+      <h4>⚠️ Fallback — XPath</h4>
+      <pre style="margin:0;border:none;padding:0;background:none"><code>page.locator(
+  <span class="str">'xpath=//button[text()="Sign in"]'</span>
+)</code></pre>
+      <p style="font-size:0.88rem;margin:0.5rem 0 0">Works — but UI text maathina break aagalaam. Last resort.</p>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <span class="label">Avoid pannradhu</span>
+    Long positional XPath: <code>//div[1]/div[2]/span[3]</code> — oru small UI change-la
+    break aagidum. Interview-la "brittle XPath" nu sonna — idhu dhaan meaning.
+  </div>
+
+  <!-- ============================ FLOW DIAGRAM ============================ -->
+  <h2>Decision flow — enna locator use pannanum?</h2>
+  <div class="flow">
+    <svg viewBox="0 0 480 280" role="img"
+         aria-label="Element-ku role + name irukka? Aamaa getByRole. Form field with label? getByLabel. Stuck? XPath fallback.">
+      <path class="fline" d="M240,58 L120,108" />
+      <path class="fline" d="M240,58 L360,108" style="animation-delay:.1s" />
+      <path class="fline" d="M120,158 L120,208" style="animation-delay:.2s" />
+      <path class="fline" d="M360,158 L360,208" style="animation-delay:.25s" />
+
+      <rect class="fnode-q" x="105" y="12" width="270" height="46" rx="10" stroke-width="2"/>
+      <text class="ftitle q" x="240" y="40" text-anchor="middle">Role + name clear-a theriyutha?</text>
+
+      <text class="flabel" x="155" y="98" text-anchor="middle">Aamaa →</text>
+      <text class="flabel" x="328" y="98" text-anchor="middle">← Illa</text>
+
+      <rect class="fnode-c" x="25" y="108" width="190" height="50" rx="10" stroke-width="2"/>
+      <text class="fcode c" x="120" y="138" text-anchor="middle">getByRole</text>
+
+      <rect class="fnode-l" x="265" y="108" width="190" height="50" rx="10" stroke-width="2"/>
+      <text class="ftitle l" x="360" y="132" text-anchor="middle" style="font-size:12px">Label irukka?</text>
+      <text class="ftitle l" x="360" y="148" text-anchor="middle" style="font-size:12px">→ getByLabel</text>
+
+      <rect class="fnode-l" x="25" y="208" width="190" height="58" rx="10" stroke-width="2"/>
+      <text class="ftitle l" x="120" y="232" text-anchor="middle" style="font-size:11px">Text visible-a</text>
+      <text class="ftitle l" x="120" y="248" text-anchor="middle" style="font-size:11px">irukka? → getByText</text>
+
+      <rect class="fnode-q" x="265" y="208" width="190" height="58" rx="10" stroke-width="2" style="fill:#fff3e0;stroke:#e65100"/>
+      <text class="ftitle q" x="360" y="232" text-anchor="middle" style="font-size:11px;fill:#e65100">Still stuck?</text>
+      <text class="ftitle q" x="360" y="248" text-anchor="middle" style="font-size:11px;fill:#e65100">→ XPath fallback</text>
+    </svg>
+  </div>
+
+  <!-- ============================ QUIZ ============================ -->
+  <h2>Ungala neengale check pannunga</h2>
+  <p>Nyabagathula irundhu answer pannunga — click panna choice lock aagidum.</p>
+
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">1. Playwright-la daily work-ku best default locator edhu?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">XPath — //div[1]/button[2] positional path</button>
+      <button class="quiz-option">getByRole — user-facing role + name</button>
+      <button class="quiz-option">CSS only — .btn-primary class selector</button>
+    </div>
+    <p class="quiz-feedback"
+       data-ok="Sari — getByRole dhaan Playwright recommend pannura daily driver."
+       data-no="Daily work-la getByRole first. XPath/CSS fallback mattum stuck aana podhu."></p>
+  </div>
+
+  <div class="quiz" data-answer="0">
+    <p class="quiz-q">2. Username field-la type panna, label "Username" attach aana form-la edhu best?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">page.getByLabel('Username').fill('test')</button>
+      <button class="quiz-option">page.locator('xpath=//div[3]/input[1]').fill('test')</button>
+      <button class="quiz-option">page.getByRole('div', { name: 'Username' }).fill('test')</button>
+    </div>
+    <p class="quiz-feedback"
+       data-ok="Aamaa — label irundha getByLabel clean + stable."
+       data-no="Label attach aana form field-ku getByLabel best. Positional XPath brittle."></p>
+  </div>
+
+  <div class="quiz" data-answer="2">
+    <p class="quiz-q">3. XPath <code>//input[@name='username']</code> enna find pannum?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">Username text irukkura button-a</button>
+      <button class="quiz-option">First input on the page always</button>
+      <button class="quiz-option">name attribute 'username' irukkura input-a</button>
+    </div>
+    <p class="quiz-feedback"
+       data-ok="Correct — @name attribute match. Legacy apps-la common pattern."
+       data-no="@name='username' means attribute match — adhu dhaan XPath-la @ meaning."></p>
+  </div>
+
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">4. Playwright-la XPath use panna correct syntax edhu?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">page.xpath('//button')</button>
+      <button class="quiz-option">page.locator('xpath=//button[text()="Sign in"]')</button>
+      <button class="quiz-option">page.getByXPath('//button')</button>
+    </div>
+    <p class="quiz-feedback"
+       data-ok="Sari — locator() use panni 'xpath=' prefix venum."
+       data-no="Playwright-la page.locator('xpath=...') dhaan correct. getByXPath illa."></p>
+  </div>
+
+  <div class="quiz" data-answer="0">
+    <p class="quiz-q">5. Interview-la "brittle XPath" nu sonna, adhu enna?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">//div[1]/div[2]/span[3] — position-based, UI change-la break aagum</button>
+      <button class="quiz-option">//button[text()='Submit'] — text-based, always brittle</button>
+      <button class="quiz-option">getByRole — accessibility locator, too brittle</button>
+    </div>
+    <p class="quiz-feedback"
+       data-ok="Aamaa — positional paths (div[1]/div[2]) UI refactor-la easy-a break aagum."
+       data-no="Brittle = position-based long paths. Text/attribute XPath sometimes ok; div[1]/div[2] worst."></p>
+  </div>
+
+  <div class="quiz" data-answer="2">
+    <p class="quiz-q">6. Locator priority ladder-la XPath enga irukku?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">First — always XPath mudhalla try pannanum</button>
+      <button class="quiz-option">Middle — getByRole kitta pathila use pannanum</button>
+      <button class="quiz-option">Last — role, label, text try pannitu stuck aana podhu</button>
+    </div>
+    <p class="quiz-feedback"
+       data-ok="Correct — Role first, XPath when stuck. Adhu dhaan namma rule."
+       data-no="XPath last resort. Mudhalla getByRole, getByLabel, getByText try pannunga."></p>
+  </div>
+
+  <!-- ============================ SOURCE ============================ -->
+  <h2>Adutha idha padinga (primary source)</h2>
+  <p>▸ <a href="https://playwright.dev/docs/locators" target="_blank" rel="noopener">
+    <strong>Playwright docs — Locators</strong></a>. <code>getByRole</code>,
+    <code>getByLabel</code>, <code>getByText</code> sections padinga.</p>
+  <p>▸ XPath fallback-ku: <a href="https://playwright.dev/docs/other-locators#xpath-locator" target="_blank" rel="noopener">
+    Playwright — XPath locator</a> (short section, 5 min).</p>
+
+  <!-- ============================ FOOTER ============================ -->
+  <div class="lesson-footer">
+    <div class="ask">
+      <strong>Naan unga teacher — enna venumnaalum kelunga.</strong> Oru locator line
+      puriyala, illa "indha page-la enna use pannanum?" nu doubt-na chat-la kelunga. 🙂
+    </div>
+
+    <p style="margin-top:1.4rem"><strong>Indha lesson-oda win:</strong> ippo neenga
+      <code>getByRole</code>, <code>getByLabel</code>, <code>getByText</code> use panni
+      elements-a kandupidikka mudiyum; XPath basics-um theriyum (interview + fallback);
+      and <strong>Role first, XPath when stuck</strong> rule follow panna mudiyum.
+      Adutha atom: <em>Actions</em> — <code>click()</code>, <code>fill()</code>,
+      <code>check()</code>.</p>
+
+    <div class="lesson-nav">
+      <a class="locked" href="#" onclick="return false" title="Lesson 12 innum ready aagala">🔒 Lesson 12 · Test structure</a>
+      <a href="../reference/playwright-locators.html">📄 Locators cheat sheet</a>
+      <a class="locked" href="#" onclick="return false" title="Lesson 14 innum ready aagala">🔒 Lesson 14 · Actions (seekiram)</a>
+    </div>
+  </div>
+
+  <script src="../assets/quiz.js"></script>
+  <script src="../assets/locator-demo.js"></script>
+</body>
+</html>

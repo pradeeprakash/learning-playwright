@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 5 · Arrow functions</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/diagrams.css">
+</head>
+<body>
+  <div class="topbar">
+    <a class="home-link" href="../index.html">🏠 Home</a>
+    <a class="home-link" href="0004-functions.html" style="background:none">← Lesson 4</a>
+  </div>
+
+  <p class="kicker">Playwright + JavaScript · Lesson 5 · JavaScript Basics</p>
+  <h1>Arrow functions — <code>() =&gt; {}</code></h1>
+  <p class="subtitle">Functions-ku short syntax. Playwright test files-la <strong>idhu dhaan default</strong>.</p>
+
+  <h2>Idhu ungalukku yen mukkiyam</h2>
+  <p>Ellaa Playwright test-um inga madhiri start aagum:</p>
+  <pre><code>test(<span class="str">'has title'</span>, <span class="kw">async</span> ({ page }) => {
+  <span class="kw">await</span> page.goto(<span class="str">'https://playwright.dev/'</span>);
+});</code></pre>
+  <p><code>async ({ page }) => { … }</code> — idhu oru <strong>arrow function</strong>.</p>
+
+  <h2>Old vs arrow</h2>
+  <pre><code><span class="c">// Regular function</span>
+<span class="kw">function</span> add(a, b) {
+  <span class="kw">return</span> a + b;
+}
+
+<span class="c">// Arrow function — same idea, shorter</span>
+<span class="kw">const</span> add = (a, b) => {
+  <span class="kw">return</span> a + b;
+};
+
+<span class="c">// One-liner — return automatic</span>
+<span class="kw">const</span> double = (n) => n * 2;</code></pre>
+
+  <dl class="def">
+    <dt><code>=&gt;</code></dt><dd>"Arrow" — parameters left, body right.</dd>
+    <dt><code>async</code></dt><dd>Arrow function-kku front-la podalaam — Playwright waits-ku thevai (L10-la deep).</dd>
+  </dl>
+
+  <h2>Playwright pattern</h2>
+  <pre><code>test(<span class="str">'my test'</span>, <span class="kw">async</span> ({ page }) => {
+  <span class="c">// page = input (parameter)</span>
+  <span class="c">// { } = test body</span>
+});</code></pre>
+
+  <div class="callout tip">
+    <span class="label">Nyabagam</span>
+    <code>test('name', async ({ page }) => { … })</code> — idha oru sentence madhiri padichuko:
+    "test named X, using page, do these steps."
+  </div>
+
+  <h2>Ungala neengale check pannunga</h2>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">1. Arrow function symbol edhu?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">-&gt;</button>
+      <button class="quiz-option">=&gt;</button>
+      <button class="quiz-option">=&gt;&gt;</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — =&gt; dhaan arrow." data-no="JavaScript arrow: =&gt; (equals + greater-than)."></p>
+  </div>
+  <div class="quiz" data-answer="0">
+    <p class="quiz-q">2. Valid arrow function edhu?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">const fn = () => { return 1; };</button>
+      <button class="quiz-option">const fn = -&gt; () { return 1; };</button>
+      <button class="quiz-option">arrow fn() =&gt; { return 1; };</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Correct — const name = () => { }; shape." data-no="Shape: const name = (params) => { body };"></p>
+  </div>
+  <div class="quiz" data-answer="2">
+    <p class="quiz-q">3. Playwright test callback usually enna format?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">function test() { page.goto() }</button>
+      <button class="quiz-option">test =&gt; page.goto()</button>
+      <button class="quiz-option">async ({ page }) =&gt; { await page.goto(...) }</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Aamaa — async arrow + page fixture." data-no="Playwright: test('name', async ({ page }) => { await … })."></p>
+  </div>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">4. <code>(n) => n * 2</code> — return explicit-a venuma?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">Aamaa, return keyword mandatory</button>
+      <button class="quiz-option">Illa — one expression-na auto return</button>
+      <button class="quiz-option">Arrow functions return panna mudiyaadhu</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — curly braces illaati single expression auto-return." data-no="No { } around body → expression result auto return aagum."></p>
+  </div>
+
+  <h2>Adutha idha padinga</h2>
+  <p>▸ <a href="https://javascript.info/arrow-functions-basics" target="_blank" rel="noopener"><strong>javascript.info — Arrow functions</strong></a></p>
+
+  <div class="lesson-footer">
+    <div class="ask"><strong>Naan unga teacher — enna venumnaalum kelunga.</strong></div>
+    <p style="margin-top:1.4rem"><strong>Win:</strong> arrow function syntax read + write panna mudiyum; Playwright test shape identify panna mudiyum. Adutha: <em>arrays</em>.</p>
+    <div class="lesson-nav">
+      <a href="0004-functions.html">← Lesson 4</a>
+      <a href="../reference/js-syntax.html">📄 Cheat sheet</a>
+      <a href="0006-arrays.html">➡ Lesson 6 · Arrays</a>
+    </div>
+  </div>
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>

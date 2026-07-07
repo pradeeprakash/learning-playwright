@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 9 · Loops (for, for…of)</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/diagrams.css">
+</head>
+<body>
+  <div class="topbar">
+    <a class="home-link" href="../index.html">🏠 Home</a>
+    <a class="home-link" href="0008-conditionals.html" style="background:none">← Lesson 8</a>
+  </div>
+
+  <p class="kicker">Playwright + JavaScript · Lesson 9 · JavaScript Basics</p>
+  <h1>Loops — <code>for</code> &amp; <code>for…of</code></h1>
+  <p class="subtitle">Same action-a list-la irukkura <em>ella items-kkum</em> repeat pannu.</p>
+
+  <h2>Idhu ungalukku yen mukkiyam</h2>
+  <p>Oru array of URLs — ellathayum visit panna loop venum:</p>
+  <pre><code><span class="kw">const</span> pages = [<span class="str">'/'</span>, <span class="str">'/docs'</span>, <span class="str">'/community'</span>];
+
+<span class="kw">for</span> (<span class="kw">const</span> path <span class="kw">of</span> pages) {
+  <span class="kw">await</span> page.goto(<span class="str">'https://playwright.dev'</span> + path);
+}</code></pre>
+
+  <h2><code>for…of</code> — arrays-kku best</h2>
+  <pre><code><span class="kw">const</span> names = [<span class="str">'login'</span>, <span class="str">'checkout'</span>, <span class="str">'profile'</span>];
+
+<span class="kw">for</span> (<span class="kw">const</span> name <span class="kw">of</span> names) {
+  console.log(name);  <span class="c">// one by one</span>
+}</code></pre>
+
+  <div class="loop-vis" id="loopBench">
+    <span class="loop-chip">login</span>
+    <span class="loop-chip">checkout</span>
+    <span class="loop-chip">profile</span>
+    <p data-loop-out style="width:100%;font-size:0.88rem;color:var(--ink-soft);margin:0.5rem 0 0;font-style:italic">Run loop →</p>
+    <button class="try-btn" data-loop-run style="width:100%;margin-top:0.5rem">for…of run pannu ▶</button>
+  </div>
+
+  <h2>Classic <code>for</code> — index venum-na</h2>
+  <pre><code><span class="kw">for</span> (<span class="kw">let</span> i = 0; i &lt; names.length; i++) {
+  console.log(i, names[i]);
+}</code></pre>
+
+  <div class="callout tip">
+    <span class="label">Beginner tip</span>
+    Arrays iterate panna <strong>for…of</strong> prefer pannunga. Index math kammi.
+  </div>
+
+  <h2>Ungala neengale check pannunga</h2>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">1. Array items one-by-one-kku simple loop?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">for (i = 0; i &lt; 999; i++) always</button>
+      <button class="quiz-option">for (const item of array)</button>
+      <button class="quiz-option">while true { }</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — for…of clean for arrays." data-no="for (const x of arr) — each item in order."></p>
+  </div>
+  <div class="quiz" data-answer="0">
+    <p class="quiz-q">2. <code>for (const p of pages)</code> — enna nadakkum?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">pages-la oru item-a time-la p variable-la eduthu body run</button>
+      <button class="quiz-option">pages array-a delete pannum</button>
+      <button class="quiz-option">Oru thadava mattum run aagum</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Correct — each iteration = next array item." data-no="for…of assigns each element to p, runs body."></p>
+  </div>
+  <div class="quiz" data-answer="2">
+    <p class="quiz-q">3. <code>names.length</code> loop-la yen use pannurom?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">String join panna</button>
+      <button class="quiz-option">Random number generate panna</button>
+      <button class="quiz-option">Eppadi naan items irukku-nu count-ku (classic for)</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Aamaa — i &lt; arr.length stops at end." data-no="Classic for: i from 0 to length-1."></p>
+  </div>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">4. 3 URLs test panna data structure?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">Single string with commas</button>
+      <button class="quiz-option">Array of URL strings + for…of</button>
+      <button class="quiz-option">One boolean</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — array + loop = data-driven pattern." data-no="List of values → array, loop each with for…of."></p>
+  </div>
+
+  <h2>Adutha idha padinga</h2>
+  <p>▸ <a href="https://javascript.info/array#loops" target="_blank" rel="noopener"><strong>javascript.info — Array loops</strong></a></p>
+
+  <div class="lesson-footer">
+    <div class="ask"><strong>Naan unga teacher — enna venumnaalum kelunga.</strong></div>
+    <p style="margin-top:1.4rem"><strong>Win:</strong> for…of and classic for basics. Adutha: <em>async/await</em> — Playwright heart.</p>
+    <div class="lesson-nav">
+      <a href="0008-conditionals.html">← Lesson 8</a>
+      <a href="../reference/js-syntax.html">📄 Cheat sheet</a>
+      <a href="0010-async-await.html">➡ Lesson 10 · async/await</a>
+    </div>
+  </div>
+  <script src="../assets/quiz.js"></script>
+  <script src="../assets/loop-demo.js"></script>
+</body>
+</html>

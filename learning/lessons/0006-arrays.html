@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 6 · Arrays</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/diagrams.css">
+</head>
+<body>
+  <div class="topbar">
+    <a class="home-link" href="../index.html">🏠 Home</a>
+    <a class="home-link" href="0005-arrow-functions.html" style="background:none">← Lesson 5</a>
+  </div>
+
+  <p class="kicker">Playwright + JavaScript · Lesson 6 · JavaScript Basics</p>
+  <h1>Arrays — ordered lists <code>[ ]</code></h1>
+  <p class="subtitle">Values-a <em>order-la</em> store panna oru list. Multiple test files,
+    URLs, users — ellam array-la vekkalaam.</p>
+
+  <h2>Idhu ungalukku yen mukkiyam</h2>
+  <p>Data-driven testing-la oru list of inputs loop pannuveenga. JS-la adhu array:</p>
+  <pre><code><span class="kw">const</span> testFiles = [<span class="str">'login.spec.js'</span>, <span class="str">'checkout.spec.js'</span>];
+<span class="kw">const</span> first = testFiles[0];   <span class="c">// 'login.spec.js' — index 0</span>
+<span class="kw">const</span> count = testFiles.length; <span class="c">// 2</span></code></pre>
+
+  <h2>Create &amp; access</h2>
+  <pre><code><span class="kw">const</span> urls = [<span class="str">'/'</span>, <span class="str">'/docs'</span>, <span class="str">'/community'</span>];
+urls[0];        <span class="c">// first item</span>
+urls[2];        <span class="c">// third item</span>
+urls.length;    <span class="c">// 3</span></code></pre>
+
+  <div class="callout">
+    <span class="label">Index starts at 0</span>
+    First item = <code>[0]</code>, second = <code>[1]</code>. Manual "row 1" ≠ code index 1.
+  </div>
+
+  <h2><code>push</code> — list-kku add pannu</h2>
+  <div class="arr-bench" id="arrayBench">
+    <p style="margin:0 0 0.5rem;font-size:0.9rem">Test file list — <strong>push</strong> try pannunga:</p>
+    <div class="arr-host" data-array-host></div>
+    <p style="font-size:0.88rem;margin:0.5rem 0">length: <strong data-len>2</strong></p>
+    <button class="try-btn" data-push>push('new-test.spec.js') →</button>
+  </div>
+
+  <pre><code>testFiles.push(<span class="str">'api.spec.js'</span>);  <span class="c">// end-la add</span></code></pre>
+
+  <h2>Ungala neengale check pannunga</h2>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">1. Array syntax edhu?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">{ 'a', 'b' }</button>
+      <button class="quiz-option">[ 'a', 'b' ]</button>
+      <button class="quiz-option">( 'a', 'b' )</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — square brackets [ ]." data-no="Arrays use [ ]. { } objects-ku."></p>
+  </div>
+  <div class="quiz" data-answer="0">
+    <p class="quiz-q">2. <code>['x','y','z'][1]</code> enna?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">'y' — index 1 = second item</button>
+      <button class="quiz-option">'x' — first item always</button>
+      <button class="quiz-option">'z' — last item</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Correct — index 1 = second element 'y'." data-no="Index 0='x', 1='y', 2='z'."></p>
+  </div>
+  <div class="quiz" data-answer="2">
+    <p class="quiz-q">3. Array-la item count edhu property?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">.size</button>
+      <button class="quiz-option">.count</button>
+      <button class="quiz-option">.length</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Aamaa — .length" data-no="Arrays use .length for item count."></p>
+  </div>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">4. End-la oru item add panna?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">array.add(item)</button>
+      <button class="quiz-option">array.push(item)</button>
+      <button class="quiz-option">array[item] = add</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — push() end-la add pannum." data-no="push() adds to end of array."></p>
+  </div>
+
+  <h2>Adutha idha padinga</h2>
+  <p>▸ <a href="https://javascript.info/array" target="_blank" rel="noopener"><strong>javascript.info — Arrays</strong></a></p>
+
+  <div class="lesson-footer">
+    <div class="ask"><strong>Naan unga teacher — enna venumnaalum kelunga.</strong></div>
+    <p style="margin-top:1.4rem"><strong>Win:</strong> array create, index access, length, push. Adutha: <em>objects</em>.</p>
+    <div class="lesson-nav">
+      <a href="0005-arrow-functions.html">← Lesson 5</a>
+      <a href="../reference/js-syntax.html">📄 Cheat sheet</a>
+      <a href="0007-objects.html">➡ Lesson 7 · Objects</a>
+    </div>
+  </div>
+  <script src="../assets/quiz.js"></script>
+  <script src="../assets/array-demo.js"></script>
+</body>
+</html>

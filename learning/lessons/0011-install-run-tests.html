@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 11 · Install &amp; run tests</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/diagrams.css">
+</head>
+<body>
+  <div class="topbar">
+    <a class="home-link" href="../index.html">🏠 Home</a>
+    <a class="home-link" href="0010-async-await.html" style="background:none">← Lesson 10</a>
+  </div>
+
+  <p class="kicker">Playwright + JavaScript · Lesson 11 · Playwright Basics</p>
+  <h1>Install &amp; run tests — <code>npx playwright test</code></h1>
+  <p class="subtitle">JavaScript basics mudinjuchu — ippo <strong>real Playwright tests</strong>
+    run pannalaam. Terminal-la oru few commands dhaan.</p>
+
+  <h2>Idhu ungalukku yen mukkiyam</h2>
+  <p>Mission: job-ku Playwright theriyanum. Adhu start aagura idam — project folder-la
+    tests run pannradhu. Manual test execute pannradhu madhiri — but command-line-la.</p>
+
+  <h2>Unga project structure</h2>
+  <div class="pw-file-tree">
+    learning-playwrite/<br>
+    ├── <span class="hi">tests/</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← test files (*.spec.js)<br>
+    ├── <span class="hi">playwright.config.js</span> ← settings (browser, retries…)<br>
+    ├── package.json &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← dependencies<br>
+    └── learning/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← indha lessons (HTML)
+  </div>
+
+  <p>Unga first real test: <code>tests/example.spec.js</code> — rendu tests,
+    playwright.dev site-ku against-a run aagum.</p>
+
+  <h2>Step 1 — Install (one-time per computer)</h2>
+  <pre><code>cd <span class="str">"learning playwrite"</span>   <span class="c"># project folder-kku po</span>
+npm install                 <span class="c"># @playwright/test download</span>
+npx playwright install chromium   <span class="c"># browser download</span></code></pre>
+
+  <div class="callout tip">
+    <span class="label">Nyabagam</span>
+    <code>npm install</code> = packages. <code>playwright install</code> = actual Chrome/Chromium
+    browser binary. Rendum venum first time.
+  </div>
+
+  <h2>Step 2 — Run tests</h2>
+  <pre><code>npx playwright test           <span class="c"># headless — browser theriyaadhu, fast</span>
+npx playwright test --headed  <span class="c"># browser window theriyum</span>
+npx playwright test --ui      <span class="c"># best for learning — UI mode</span></code></pre>
+
+  <h2>Terminal simulator — try pannunga</h2>
+  <p>Buttons click panni commands output eppadi varum-nu paarunga:</p>
+  <div class="term-bench" id="termBench">
+    <div class="term-toolbar">
+      <button type="button" data-term-cmd="install">① install</button>
+      <button type="button" data-term-cmd="run" class="is-active">② npx playwright test</button>
+      <button type="button" data-term-cmd="ui">③ --ui mode</button>
+    </div>
+    <div class="term-screen" data-term-screen></div>
+  </div>
+
+  <h2>Output read pannradhu</h2>
+  <pre><code>Running 2 tests using 2 workers
+  2 passed (2.4s)</code></pre>
+  <ul>
+    <li><strong>2 tests</strong> — <code>example.spec.js</code>-la irukkura rendu <code>test()</code> blocks</li>
+    <li><strong>passed</strong> — green, success ✓</li>
+    <li><strong>failed</strong> — red, something wrong — report-la details irukkum</li>
+  </ul>
+
+  <h2>Hands-on — unga laptop-la try pannunga</h2>
+  <ol>
+    <li>Terminal open pannunga (Cursor-la Terminal tab)</li>
+    <li>Project folder-kku <code>cd</code> pannunga</li>
+    <li><code>npx playwright test</code> run pannunga</li>
+    <li><code>2 passed</code> varudha-nu paarunga</li>
+    <li>Learning-ku: <code>npx playwright test --ui</code> try pannunga</li>
+  </ol>
+
+  <div class="callout">
+    <span class="label">playwright.config.js</span>
+    Ithula <code>testDir: './tests'</code> — tests folder-la irukkura
+    <code>*.spec.js</code> files-a run pannum. <code>chromium</code> mattum enabled (Firefox/WebKit
+    commented out — later enable pannalaam).
+  </div>
+
+  <h2>Ungala neengale check pannunga</h2>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">1. Test files enga irukkanum?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">learning/ folder-la</button>
+      <button class="quiz-option">tests/ folder-la (*.spec.js)</button>
+      <button class="quiz-option">package.json inside</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — tests/ folder, .spec.js ending." data-no="Playwright tests live in tests/ as *.spec.js files."></p>
+  </div>
+  <div class="quiz" data-answer="0">
+    <p class="quiz-q">2. All tests headless-a run panna command?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">npx playwright test</button>
+      <button class="quiz-option">npm start</button>
+      <button class="quiz-option">node playwright.js</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Correct — npx playwright test." data-no="npx playwright test runs all tests in testDir."></p>
+  </div>
+  <div class="quiz" data-answer="2">
+    <p class="quiz-q">3. First time setup-la browser download command?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">npm install browser</button>
+      <button class="quiz-option">npx playwright start</button>
+      <button class="quiz-option">npx playwright install chromium</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Aamaa — playwright install downloads browser binaries." data-no="npx playwright install (or install chromium) downloads browsers."></p>
+  </div>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">4. Learning &amp; debugging-ku best command?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">npx playwright test --silent</button>
+      <button class="quiz-option">npx playwright test --ui</button>
+      <button class="quiz-option">npx playwright delete</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — --ui interactive mode, tests pick panni run/debug." data-no="--ui opens Playwright's interactive UI — best for learning."></p>
+  </div>
+
+  <h2>Adutha idha padinga</h2>
+  <p>▸ <a href="https://playwright.dev/docs/intro" target="_blank" rel="noopener"><strong>Playwright docs — Installation</strong></a><br>
+  ▸ <a href="https://playwright.dev/docs/running-tests" target="_blank" rel="noopener">Running tests</a></p>
+
+  <div class="lesson-footer">
+    <div class="ask"><strong>Naan unga teacher — enna venumnaalum kelunga.</strong> Terminal error vandha, full message copy paste pannunga. 🙂</div>
+    <p style="margin-top:1.4rem"><strong>Win:</strong> project structure purinjirukeenga, install + run commands use panna mudiyum, output read panna mudiyum. Adutha: <em>test structure</em> — <code>test()</code> and <code>expect()</code> deep dive.</p>
+    <div class="lesson-nav">
+      <a href="0010-async-await.html">← Lesson 10</a>
+      <a href="../reference/playwright-commands.html">📄 Commands cheat sheet</a>
+      <a class="locked" href="#" onclick="return false" title="Lesson 12 innum ready aagala">🔒 Lesson 12 · Test structure</a>
+    </div>
+  </div>
+  <script src="../assets/quiz.js"></script>
+  <script src="../assets/install-demo.js"></script>
+</body>
+</html>

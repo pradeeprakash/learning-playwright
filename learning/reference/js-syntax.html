@@ -87,9 +87,86 @@
 
   <!-- Future lessons append their cards below this line. -->
 
+  <div class="ref-card" id="operators">
+    <h3>Operators — <code>===</code>, <code>!==</code>, <code>&lt;</code>, <code>+</code></h3>
+    <p class="from">From Lesson 3</p>
+<pre><code>a === b   <span class="c">// strict equal (value + type)</span>
+a !== b   <span class="c">// not equal</span>
+a &lt; b    <span class="c">// less than</span>
+<span class="str">'5'</span> + 2  <span class="c">// '52' — string join gotcha</span></code></pre>
+    <p style="margin-bottom:0"><strong>Rule:</strong> tests-la <code>===</code> use pannu; <code>==</code> avoid.</p>
+  </div>
+
+  <div class="ref-card" id="functions">
+    <h3>Functions</h3>
+    <p class="from">From Lesson 4</p>
+<pre><code><span class="kw">function</span> greet(name) {
+  <span class="kw">return</span> <span class="str">'Hello, '</span> + name;
+}
+<span class="kw">const</span> msg = greet(<span class="str">'theneshaa'</span>);</code></pre>
+    <p style="margin-bottom:0"><code>test()</code> in Playwright = function call with test body.</p>
+  </div>
+
+  <div class="ref-card" id="arrows">
+    <h3>Arrow functions — <code>() =&gt; {}</code></h3>
+    <p class="from">From Lesson 5</p>
+<pre><code><span class="kw">const</span> add = (a, b) => a + b;
+
+test(<span class="str">'name'</span>, <span class="kw">async</span> ({ page }) => {
+  <span class="kw">await</span> page.goto(<span class="str">'…'</span>);
+});</code></pre>
+  </div>
+
+  <div class="ref-card" id="arrays">
+    <h3>Arrays — <code>[ ]</code></h3>
+    <p class="from">From Lesson 6</p>
+<pre><code><span class="kw">const</span> files = [<span class="str">'a.spec.js'</span>, <span class="str">'b.spec.js'</span>];
+files[0];       <span class="c">// first — index 0</span>
+files.length;   <span class="c">// count</span>
+files.push(<span class="str">'c.spec.js'</span>);</code></pre>
+  </div>
+
+  <div class="ref-card" id="objects">
+    <h3>Objects — <code>{ }</code></h3>
+    <p class="from">From Lesson 7</p>
+<pre><code><span class="kw">const</span> user = { username: <span class="str">'test'</span>, password: <span class="str">'secret'</span> };
+user.username;
+user[<span class="str">'password'</span>];</code></pre>
+  </div>
+
+  <div class="ref-card" id="conditionals">
+    <h3>Conditionals — <code>if</code> / <code>else</code></h3>
+    <p class="from">From Lesson 8</p>
+<pre><code><span class="kw">if</span> (isLoggedIn === <span class="str">true</span>) {
+  <span class="c">// …</span>
+} <span class="kw">else</span> {
+  <span class="c">// …</span>
+}</code></pre>
+  </div>
+
+  <div class="ref-card" id="loops">
+    <h3>Loops — <code>for…of</code></h3>
+    <p class="from">From Lesson 9</p>
+<pre><code><span class="kw">for</span> (<span class="kw">const</span> path <span class="kw">of</span> pages) {
+  <span class="kw">await</span> page.goto(base + path);
+}</code></pre>
+  </div>
+
+  <div class="ref-card" id="async">
+    <h3><code>async</code> / <code>await</code></h3>
+    <p class="from">From Lesson 10</p>
+<pre><code>test(<span class="str">'x'</span>, <span class="kw">async</span> ({ page }) => {
+  <span class="kw">await</span> page.goto(url);
+  <span class="kw">await</span> expect(locator).toBeVisible();
+});</code></pre>
+    <p style="margin-bottom:0"><strong>Rule:</strong> ellaa <code>page.*</code> + <code>expect</code>-kum <code>await</code>.</p>
+  </div>
+
   <div class="lesson-footer">
     <div class="lesson-nav">
-      <a href="../lessons/0001-variables-const-let.html">← Lesson 1 · const &amp; let</a>
+      <a href="../lessons/0001-variables-const-let.html">Lesson 1</a>
+      <a href="../lessons/0010-async-await.html">Lesson 10</a>
+      <a href="playwright-locators.html">Locators sheet (L13)</a>
     </div>
   </div>
 

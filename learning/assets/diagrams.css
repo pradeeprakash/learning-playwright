@@ -240,8 +240,243 @@
 .typeof-card.is-number  .typeof-result { color: var(--t-number); }
 .typeof-card.is-boolean .typeof-result { color: var(--t-bool); }
 
+/* ==========================================================================
+   JS LESSONS 3–10 — shared interactive benches
+   ========================================================================== */
+.ops-bench {
+  border: 1px solid var(--rule); border-radius: 12px;
+  padding: 1rem; margin: 1.4rem 0; background: #fff;
+  font-family: -apple-system, sans-serif;
+}
+.ops-pair { display: flex; gap: 0.8rem; align-items: center; justify-content: center; flex-wrap: wrap; margin: 0.6rem 0; }
+.ops-val {
+  font-family: "SF Mono", Menlo, monospace; font-size: 0.95rem; font-weight: 700;
+  padding: 0.5rem 0.8rem; border-radius: 8px; background: var(--accent-dim);
+}
+.ops-vs { color: var(--ink-soft); font-weight: 700; }
+.ops-results { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.8rem; }
+.ops-label { font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 0.2rem; }
+.ops-result {
+  font-family: "SF Mono", Menlo, monospace; font-weight: 700;
+  padding: 0.4rem 0.6rem; border-radius: 6px; text-align: center;
+}
+.ops-result.is-true { background: var(--green-bg); color: var(--green); }
+.ops-result.is-false { background: var(--red-bg); color: var(--red); }
+
+.arr-bench { border: 1px solid var(--rule); border-radius: 12px; padding: 1rem; margin: 1.4rem 0; background: #fff; }
+.arr-host { display: flex; flex-direction: column; gap: 0.4rem; min-height: 4rem; }
+.arr-chip {
+  font-family: "SF Mono", Menlo, monospace; font-size: 0.85rem;
+  padding: 0.4rem 0.7rem; border-radius: 6px; background: var(--t-string-bg); color: var(--t-string);
+  animation: settle 0.35s ease both;
+}
+
+.async-bench { border: 1px solid var(--rule); border-radius: 12px; padding: 1rem; margin: 1.4rem 0; background: #fff; }
+.async-steps { display: flex; flex-direction: column; gap: 0.35rem; margin: 0.8rem 0; }
+.async-step {
+  font-family: "SF Mono", Menlo, monospace; font-size: 0.82rem;
+  padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--rule);
+  background: var(--paper); transition: background 0.2s, border-color 0.2s;
+}
+.async-step.is-active { border-color: var(--accent); background: var(--accent-dim); font-weight: 600; }
+.async-step.is-done { border-color: var(--green); background: var(--green-bg); opacity: 0.85; }
+.async-log { font-size: 0.88rem; color: var(--ink-soft); font-style: italic; margin-top: 0.5rem; }
+
+/* Lesson 11 — terminal simulator */
+.term-bench {
+  border: 1px solid var(--rule); border-radius: 12px; overflow: hidden;
+  margin: 1.4rem 0; background: #1e1e2e;
+}
+.term-toolbar {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.6rem 0.8rem;
+  background: #2a2a3d; border-bottom: 1px solid #3d3d55;
+}
+.term-toolbar button {
+  font-family: "SF Mono", Menlo, monospace; font-size: 0.72rem;
+  padding: 0.35rem 0.6rem; border-radius: 5px; border: 1px solid #4a4a66;
+  background: #1e1e2e; color: #cdd6f4; cursor: pointer;
+}
+.term-toolbar button:hover { border-color: #89b4fa; }
+.term-toolbar button.is-active { background: #45475a; border-color: #89b4fa; color: #89b4fa; }
+.term-screen {
+  padding: 1rem; min-height: 8rem; font-family: "SF Mono", Menlo, monospace;
+  font-size: 0.82rem; line-height: 1.6;
+}
+.term-line { margin: 0.15rem 0; }
+.term-prompt { color: #a6e3a1; }
+.term-out { color: #cdd6f4; padding-left: 0.5rem; }
+.term-done { color: #89b4fa; font-weight: 600; margin-top: 0.4rem; }
+
+.pw-file-tree {
+  font-family: "SF Mono", Menlo, monospace; font-size: 0.85rem;
+  border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.2rem;
+  background: #fff; line-height: 1.7; margin: 1rem 0;
+}
+.pw-file-tree .hi { color: var(--accent); font-weight: 700; }
+
+.loop-vis {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0;
+}
+.loop-chip {
+  font-family: "SF Mono", Menlo, monospace; font-size: 0.82rem;
+  padding: 0.35rem 0.6rem; border-radius: 20px; border: 1px solid var(--rule);
+  background: #fff; transition: background 0.15s, border-color 0.15s;
+}
+.loop-chip.is-hit { background: var(--green-bg); border-color: var(--green); font-weight: 600; }
+
+.obj-grid {
+  display: grid; grid-template-columns: 8rem 1fr; gap: 0.3rem 1rem;
+  font-family: "SF Mono", Menlo, monospace; font-size: 0.88rem;
+  border: 1px solid var(--rule); border-radius: 10px; padding: 0.8rem 1rem;
+  background: #fff; margin: 1rem 0;
+}
+.obj-grid .k { color: var(--accent); font-weight: 700; }
+.obj-grid .v { color: var(--ink); }
+
+:root {
+  --loc-role: #1565c0; --loc-role-bg: #e3f2fd;
+  --loc-xpath: #e65100; --loc-xpath-bg: #fff3e0;
+}
+
+.loc-tag {
+  font-family: -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
+  padding: 0.1rem 0.5rem; border-radius: 20px; vertical-align: middle;
+}
+.loc-tag.role  { background: var(--loc-role-bg); color: var(--loc-role); }
+.loc-tag.label { background: var(--green-bg); color: var(--green); }
+.loc-tag.text  { background: var(--accent-dim); color: var(--accent); }
+.loc-tag.xpath { background: var(--loc-xpath-bg); color: var(--loc-xpath); }
+
+/* priority ladder — step cards */
+.loc-ladder {
+  display: flex; flex-direction: column; gap: 0.45rem;
+  margin: 1.4rem 0; font-family: -apple-system, "Segoe UI", sans-serif;
+}
+.loc-step {
+  display: flex; align-items: center; gap: 0.75rem;
+  border: 1px solid var(--rule); border-radius: 8px;
+  padding: 0.55rem 0.85rem; background: #fff;
+  font-size: 0.92rem; transition: border-color 0.15s, background 0.15s;
+}
+.loc-step .rank {
+  font-family: "SF Mono", Menlo, monospace; font-weight: 700;
+  font-size: 0.78rem; color: var(--ink-soft); min-width: 1.6rem;
+}
+.loc-step.is-best { border-color: var(--green); background: var(--green-bg); }
+.loc-step.is-fallback { border-color: var(--loc-xpath); background: var(--loc-xpath-bg); opacity: 0.92; }
+
+/* interactive locator bench */
+.loc-bench {
+  border: 1px solid var(--rule); border-radius: 12px;
+  padding: 1rem 1.1rem 1.2rem; margin: 1.5rem 0; background: #fff;
+}
+.loc-bench h4 {
+  margin: 0 0 0.6rem; font-family: -apple-system, sans-serif;
+  font-size: 0.95rem; color: var(--accent);
+}
+.loc-bench-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+@media (max-width: 36rem) { .loc-bench-grid { grid-template-columns: 1fr; } }
+
+/* fake mini page inside the lesson */
+.loc-page {
+  border: 2px solid #c5c5c5; border-radius: 8px;
+  background: #fafafa; padding: 1rem; text-align: left;
+  font-family: -apple-system, "Segoe UI", sans-serif; font-size: 0.88rem;
+  box-shadow: inset 0 1px 0 #fff;
+}
+.loc-page .loc-form-title {
+  font-weight: 700; font-size: 1rem; margin: 0 0 0.8rem; color: #333;
+}
+.loc-page label { display: block; font-size: 0.78rem; color: #555; margin: 0.5rem 0 0.2rem; }
+.loc-page input {
+  width: 100%; padding: 0.35rem 0.5rem; border: 1px solid #ccc;
+  border-radius: 4px; font-size: 0.85rem; box-sizing: border-box;
+}
+.loc-page button {
+  margin-top: 0.7rem; padding: 0.4rem 0.9rem;
+  background: var(--accent); color: #fff; border: none;
+  border-radius: 5px; font-weight: 600; cursor: default; font-size: 0.85rem;
+}
+.loc-page a { color: var(--accent); font-size: 0.78rem; display: inline-block; margin-top: 0.5rem; }
+
+.loc-hit {
+  outline: 3px solid var(--green) !important;
+  outline-offset: 2px;
+  animation: loc-pulse 0.6s ease both;
+}
+@keyframes loc-pulse {
+  0%   { outline-color: transparent; }
+  50%  { outline-color: var(--green); }
+  100% { outline-color: var(--green); }
+}
+
+.loc-strategy-btns { display: flex; flex-direction: column; gap: 0.4rem; }
+.loc-strategy-btns button {
+  font-family: "SF Mono", Menlo, monospace; font-size: 0.78rem;
+  text-align: left; padding: 0.45rem 0.65rem;
+  border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--paper); cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.loc-strategy-btns button:hover { border-color: var(--accent); background: var(--accent-dim); }
+.loc-strategy-btns button.is-active {
+  border-color: var(--green); background: var(--green-bg); font-weight: 600;
+}
+
+.loc-code-out {
+  font-family: "SF Mono", Menlo, monospace; font-size: 0.82rem;
+  background: var(--code-bg); border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent); border-radius: 6px;
+  padding: 0.65rem 0.8rem; margin-top: 0.7rem;
+  word-break: break-word; min-height: 2.4rem;
+}
+.loc-hint {
+  font-family: -apple-system, sans-serif; font-size: 0.8rem;
+  color: var(--ink-soft); margin-top: 0.35rem; font-style: italic;
+}
+
+/* DOM tree explorer */
+.dom-tree {
+  border: 1px solid var(--rule); border-radius: 10px;
+  padding: 1rem; background: var(--paper); margin: 1.2rem 0;
+  font-family: "SF Mono", Menlo, monospace; font-size: 0.82rem; line-height: 1.7;
+}
+.dom-tree .tree-line { padding-left: 1.2rem; color: var(--ink-soft); }
+.dom-tree .tree-line:nth-child(2) { padding-left: 2.4rem; }
+.dom-tree .tree-line:nth-child(3) { padding-left: 3.6rem; }
+.dom-tree .tree-line:nth-child(4) { padding-left: 4.8rem; }
+.dom-tree .tree-line:nth-child(5) { padding-left: 6rem; }
+.dom-tree [data-tree-node] {
+  cursor: pointer; border-radius: 4px; padding: 0.1rem 0.3rem;
+  transition: background 0.12s;
+}
+.dom-tree [data-tree-node]:hover { background: var(--accent-dim); }
+.dom-tree .is-tree-active { background: var(--loc-xpath-bg); color: var(--loc-xpath); font-weight: 700; }
+
+.xpath-out {
+  font-family: "SF Mono", Menlo, monospace; font-size: 0.9rem;
+  background: var(--loc-xpath-bg); border: 1px solid #ffcc80;
+  border-radius: 6px; padding: 0.6rem 0.8rem; margin-top: 0.6rem;
+  min-height: 1.6rem; color: var(--loc-xpath);
+}
+
+.compare-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.2rem 0;
+}
+@media (max-width: 36rem) { .compare-grid { grid-template-columns: 1fr; } }
+.compare-card {
+  border: 1px solid var(--rule); border-radius: 10px;
+  padding: 0.9rem 1rem; background: #fff;
+}
+.compare-card h4 { margin: 0 0 0.5rem; font-size: 0.95rem; }
+.compare-card.preferred { border-color: var(--green); background: var(--green-bg); }
+.compare-card.fallback  { border-color: #ffcc80; background: var(--loc-xpath-bg); }
+
 /* ---- Respect reduced-motion -------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .var-chip, .shake, .swapping, .flow .fline { animation: none !important; }
+  .var-chip, .shake, .swapping, .flow .fline, .loc-hit { animation: none !important; }
   .err-ribbon, .typeof-result { transition: none; }
 }

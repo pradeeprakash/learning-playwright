@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 4 · Functions</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/diagrams.css">
+</head>
+<body>
+  <div class="topbar">
+    <a class="home-link" href="../index.html">🏠 Home</a>
+    <a class="home-link" href="0003-operators-comparisons.html" style="background:none">← Lesson 3</a>
+  </div>
+
+  <p class="kicker">Playwright + JavaScript · Lesson 4 · JavaScript Basics</p>
+  <h1>Functions — reusable code blocks</h1>
+  <p class="subtitle">Oru task-a oru per kuduthu, thevaippadum bodhu <em>call</em> pannalaam.
+    Playwright tests ellam functions-la dhaan irukku.</p>
+
+  <h2>Idhu ungalukku yen mukkiyam</h2>
+  <p>Unga <code>example.spec.js</code>-la:</p>
+  <pre><code>test(<span class="str">'has title'</span>, <span class="kw">async</span> ({ page }) => {
+  <span class="c">// … test steps …</span>
+});</code></pre>
+  <p><code>test</code> oru <strong>function</strong>. Name kudutha (<code>'has title'</code>),
+    body-la steps irukku. Adhe pattern JS fundamentals-la learn panrom.</p>
+
+  <h2>Function shape</h2>
+  <pre><code><span class="kw">function</span> greet(name) {
+  <span class="kw">return</span> <span class="str">'Hello, '</span> + name;
+}
+
+<span class="kw">const</span> msg = greet(<span class="str">'theneshaa'</span>);  <span class="c">// 'Hello, theneshaa'</span></code></pre>
+
+  <dl class="def">
+    <dt>function</dt><dd>Keyword — "oru reusable block start pannurom".</dd>
+    <dt>name</dt><dd>Parameter — function-kku input (inga <code>name</code>).</dd>
+    <dt>return</dt><dd>Output value-a caller-kku kudukkum.</dd>
+  </dl>
+
+  <h2>Playwright tie-in</h2>
+  <pre><code><span class="kw">function</span> openHome(page) {
+  <span class="kw">return</span> page.goto(<span class="str">'https://playwright.dev/'</span>);
+}
+
+<span class="c">// Later reuse:</span>
+<span class="kw">await</span> openHome(page);</code></pre>
+
+  <div class="callout tip">
+    <span class="label">Tester analogy</span>
+    Manual-la "login steps" oru checklist madhiri — function-um adhe: oru thadava ezhudhi,
+    ethana test-la venaalum call pannalaam.
+  </div>
+
+  <h2>Ungala neengale check pannunga</h2>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">1. Function declare panna mudhalla keyword edhu?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">return</button>
+      <button class="quiz-option">function</button>
+      <button class="quiz-option">const</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — function keyword dhaan start." data-no="function keyword-la declare pannurom: function name() { }"></p>
+  </div>
+  <div class="quiz" data-answer="2">
+    <p class="quiz-q">2. <code>return</code> enna panradhu?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">Function-a delete pannum</button>
+      <button class="quiz-option">Variable create pannum</button>
+      <button class="quiz-option">Result-a caller-kku send pannum</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Correct — return output value." data-no="return = function result-a veliya anuppum."></p>
+  </div>
+  <div class="quiz" data-answer="0">
+    <p class="quiz-q">3. Playwright-la <code>test('name', …)</code> — <code>test</code> enna?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">Oru function — test case-a register pannum</button>
+      <button class="quiz-option">Oru variable — string store pannum</button>
+      <button class="quiz-option">Oru loop — tests-a repeat pannum</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Aamaa — test() Playwright-oda function; unga test code-a run pannum." data-no="test() oru function — adhula unga steps irukkum."></p>
+  </div>
+  <div class="quiz" data-answer="1">
+    <p class="quiz-q">4. Valid function declaration edhu?</p>
+    <div class="quiz-options">
+      <button class="quiz-option">function = greet() { }</button>
+      <button class="quiz-option">function greet() { return 'hi'; }</button>
+      <button class="quiz-option">greet function() { }</button>
+    </div>
+    <p class="quiz-feedback" data-ok="Sari — function name() { } dhaan shape." data-no="Shape: function name() { … } — keyword mudhalla, name, parentheses."></p>
+  </div>
+
+  <h2>Adutha idha padinga</h2>
+  <p>▸ <a href="https://javascript.info/function-basics" target="_blank" rel="noopener"><strong>javascript.info — Functions</strong></a></p>
+
+  <div class="lesson-footer">
+    <div class="ask"><strong>Naan unga teacher — enna venumnaalum kelunga.</strong></div>
+    <p style="margin-top:1.4rem"><strong>Win:</strong> function declare panni, parameters + return purinjirukeenga. Adutha: <em>arrow functions</em> — Playwright everywhere.</p>
+    <div class="lesson-nav">
+      <a href="0003-operators-comparisons.html">← Lesson 3</a>
+      <a href="../reference/js-syntax.html">📄 Cheat sheet</a>
+      <a href="0005-arrow-functions.html">➡ Lesson 5 · Arrow functions</a>
+    </div>
+  </div>
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>

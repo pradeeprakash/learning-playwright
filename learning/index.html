@@ -96,7 +96,7 @@
     .notes-saved.show { opacity: 1; }
 
     /* ---- Quick links ---- */
-    .qlinks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin: 0.6rem 0 2rem; }
+    .qlinks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; margin: 0.6rem 0 2rem; }
     @media (max-width: 40rem) { .qlinks { grid-template-columns: 1fr; } }
     .qlink { text-decoration: none; color: inherit; border: 1px solid var(--rule); border-radius: 12px;
              padding: 1rem; background: #fff; text-align: center; transition: border-color 0.12s, background 0.12s; }
@@ -164,8 +164,16 @@
       <div class="qd">Full day-wise plan</div>
     </a>
     <a class="qlink" href="reference/js-syntax.html">
-      <span class="qi">📄</span><span class="qt">Cheat sheet</span>
-      <div class="qd">JS quick-reference</div>
+      <span class="qi">📄</span><span class="qt">JS cheat sheet</span>
+      <div class="qd">Variables &amp; types</div>
+    </a>
+    <a class="qlink" href="reference/playwright-commands.html">
+      <span class="qi">⌨️</span><span class="qt">CLI commands</span>
+      <div class="qd">Install &amp; run (L11)</div>
+    </a>
+    <a class="qlink" href="reference/playwright-locators.html">
+      <span class="qi">🎯</span><span class="qt">Locators</span>
+      <div class="qd">Role + XPath (L13)</div>
     </a>
     <a class="qlink" href="MISSION.html">
       <span class="qi">🎯</span><span class="qt">Mission</span>
@@ -196,19 +204,19 @@
     const LESSONS = [
       // Phase 1 — JavaScript Fundamentals
       { n:'L1',  t:'Variables — const / let',            file:'lessons/0001-variables-const-let.html', phase:1, status:'done'   },
-      { n:'L2',  t:'Values & types (string/number/bool)',file:'lessons/0002-values-and-types.html',    phase:1, status:'next'   },
-      { n:'L3',  t:'Operators & comparisons',            file:null, phase:1, status:'locked' },
-      { n:'L4',  t:'Functions',                          file:null, phase:1, status:'locked' },
-      { n:'L5',  t:'Arrow functions',                    file:null, phase:1, status:'locked' },
-      { n:'L6',  t:'Arrays',                             file:null, phase:1, status:'locked' },
-      { n:'L7',  t:'Objects',                            file:null, phase:1, status:'locked' },
-      { n:'L8',  t:'Conditionals (if / else)',           file:null, phase:1, status:'locked' },
-      { n:'L9',  t:'Loops (for, for…of)',                file:null, phase:1, status:'locked' },
-      { n:'L10', t:'Promises & async / await',           file:null, phase:1, status:'locked' },
+      { n:'L2',  t:'Values & types (string/number/bool)',file:'lessons/0002-values-and-types.html',    phase:1, status:'done'   },
+      { n:'L3',  t:'Operators & comparisons',            file:'lessons/0003-operators-comparisons.html', phase:1, status:'next'   },
+      { n:'L4',  t:'Functions',                          file:'lessons/0004-functions.html',           phase:1, status:'locked' },
+      { n:'L5',  t:'Arrow functions',                    file:'lessons/0005-arrow-functions.html',     phase:1, status:'locked' },
+      { n:'L6',  t:'Arrays',                             file:'lessons/0006-arrays.html',              phase:1, status:'locked' },
+      { n:'L7',  t:'Objects',                            file:'lessons/0007-objects.html',             phase:1, status:'locked' },
+      { n:'L8',  t:'Conditionals (if / else)',           file:'lessons/0008-conditionals.html',        phase:1, status:'locked' },
+      { n:'L9',  t:'Loops (for, for…of)',                file:'lessons/0009-loops.html',               phase:1, status:'locked' },
+      { n:'L10', t:'Promises & async / await',           file:'lessons/0010-async-await.html',         phase:1, status:'locked' },
       // Phase 2 — Playwright Basics
-      { n:'L11', t:'Install & run tests',                file:null, phase:2, status:'locked' },
+      { n:'L11', t:'Install & run tests',                file:'lessons/0011-install-run-tests.html', phase:2, status:'locked' },
       { n:'L12', t:'Test structure (test, expect)',      file:null, phase:2, status:'locked' },
-      { n:'L13', t:'Locators (getByRole/Text/Label)',    file:null, phase:2, status:'locked' },
+      { n:'L13', t:'Locators (role/text + XPath)',     file:'lessons/0013-locators-role-xpath.html', phase:2, status:'locked' },
       { n:'L14', t:'Actions (click, fill, check)',       file:null, phase:2, status:'locked' },
       { n:'L15', t:'Assertions',                         file:null, phase:2, status:'locked' },
       { n:'L16', t:'Auto-waiting',                       file:null, phase:2, status:'locked' },

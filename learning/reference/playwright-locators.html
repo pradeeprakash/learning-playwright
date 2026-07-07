@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playwright Locators Quick-Reference</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/diagrams.css">
+  <style>
+    body { font-size: 1.05rem; }
+    .ref-card { border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; background: #fff; }
+    .ref-card h3 { margin-top: 0; }
+    .from { font-size: 0.8rem; color: var(--ink-soft); font-family: -apple-system, sans-serif; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar"><a class="home-link" href="../index.html">🏠 Home</a></div>
+
+  <p class="kicker">Playwright + JavaScript · Reference</p>
+  <h1>Locators quick-reference</h1>
+  <p class="subtitle">Lesson 13 compressed. Daily work + XPath fallback + priority ladder.</p>
+
+  <div class="ref-card" id="priority">
+    <h3>Priority ladder</h3>
+    <p class="from">From Lesson 13</p>
+    <ol style="font-family:-apple-system,sans-serif;font-size:0.95rem;line-height:1.8;margin:0;padding-left:1.2rem">
+      <li><code>getByRole</code> — button, link, heading + name</li>
+      <li><code>getByLabel</code> — form fields with labels</li>
+      <li><code>getByText</code> / <code>getByPlaceholder</code></li>
+      <li><code>getByTestId</code></li>
+      <li>CSS <code>page.locator('.class')</code></li>
+      <li><strong>XPath</strong> — last resort</li>
+    </ol>
+    <p style="margin-bottom:0"><strong>Rule:</strong> Role first, XPath when stuck.</p>
+  </div>
+
+  <div class="ref-card" id="role">
+    <h3><span class="loc-tag role">getByRole</span></h3>
+    <p class="from">From Lesson 13</p>
+<pre><code><span class="kw">await</span> page.getByRole(<span class="str">'button'</span>, { name: <span class="str">'Sign in'</span> }).click();
+<span class="kw">await</span> page.getByRole(<span class="str">'link'</span>, { name: <span class="str">'Get started'</span> }).click();
+<span class="kw">await</span> expect(page.getByRole(<span class="str">'heading'</span>, { name: <span class="str">'Installation'</span> })).toBeVisible();</code></pre>
+    <p style="margin-bottom:0">Common roles: <code>button</code>, <code>link</code>, <code>heading</code>, <code>textbox</code>, <code>checkbox</code>.</p>
+  </div>
+
+  <div class="ref-card" id="label-text">
+    <h3><span class="loc-tag label">getByLabel</span> &amp; <span class="loc-tag text">getByText</span></h3>
+    <p class="from">From Lesson 13</p>
+<pre><code><span class="kw">await</span> page.getByLabel(<span class="str">'Username'</span>).fill(<span class="str">'testuser'</span>);
+<span class="kw">await</span> page.getByText(<span class="str">'Forgot password?'</span>).click();</code></pre>
+  </div>
+
+  <div class="ref-card" id="xpath">
+    <h3><span class="loc-tag xpath">XPath</span> — fallback</h3>
+    <p class="from">From Lesson 13</p>
+<pre><code><span class="kw">await</span> page.locator(<span class="str">'xpath=//button[text()="Sign in"]'</span>).click();
+<span class="kw">await</span> page.locator(<span class="str">'xpath=//input[@name="username"]'</span>).fill(<span class="str">'test'</span>);</code></pre>
+    <div class="def" style="margin-top:0.8rem">
+      <dt><code>//tag</code></dt><dd>Any matching tag on page</dd>
+      <dt><code>[@attr='x']</code></dt><dd>Match by attribute</dd>
+      <dt><code>[text()='x']</code></dt><dd>Match by visible text</dd>
+    </div>
+    <p style="margin-bottom:0"><strong>Avoid:</strong> <code>//div[1]/div[2]/span[3]</code> — brittle positional paths.</p>
+  </div>
+
+  <div class="lesson-footer">
+    <div class="lesson-nav">
+      <a href="../lessons/0013-locators-role-xpath.html">← Lesson 13 · Locators</a>
+      <a href="js-syntax.html">📄 JS cheat sheet</a>
+    </div>
+  </div>
+
+</body>
+</html>
